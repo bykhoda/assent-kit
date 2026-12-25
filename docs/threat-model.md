@@ -15,7 +15,7 @@ Who is not trusted: the model, everything it has read, and everything it writes.
 | The same request is delivered twice | A proposal is approved at most once, and its id is the idempotency key for the server | `replay`, `idempotency` |
 | The details change between reading and approving | The plan is made again and compared | `planChanges` |
 | Invisible or reordering characters disguise an amount or an account | Removed from everything that is shown | `hidden`, `idempotent` |
-| Long text or stacked marks push the facts off the screen | Line breaks become spaces, length and marks are capped | `whitespace`, `long`, `marks` |
+| Long text or stacked marks push the facts off the screen | Line breaks become spaces, length and marks are capped. The sheet can be approved only after its end was visible | `whitespace`, `long`, `marks` |
 | A blank label hides what is being approved | A review with an empty title, label or value is not shown | `unreadableReview` |
 | The model asks again and again until the person gives in | One review at a time, and a pause after three refusals in a row that only the app can lift | `busy`, `paused` |
 | The sheet appears under a finger that was about to tap something else | The button works after 0.6 s | |

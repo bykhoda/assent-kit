@@ -50,6 +50,22 @@
         }
       }
     },
+    "Scroll to the end to approve" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прокрутите до конца, чтобы разрешить"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Рұқсат беру үшін соңына дейін айналдырыңыз"
+          }
+        }
+      }
+    },
     "Suggested by AI after it read text written by other people" : {
       "localizations" : {
         "ru" : {

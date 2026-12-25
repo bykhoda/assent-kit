@@ -130,6 +130,28 @@ struct AssentGateAdmissionTests {
         #expect(await action.ledger.receipts.isEmpty)
     }
 
+    @Test("A review withdrawn by a cancelled task is not a refusal of the person")
+    func cancelledWhileReading() async {
+        let (shown, isShown) = AsyncStream<Void>.makeStream()
+        let bench = Bench(
+            reviewer: ReviewerSpy { _ in
+                isShown.finish()
+                while !Task.isCancelled {
+                    await Task.yield()
+                }
+                return .decline
+            },
+            limits: GateLimits(declinesBeforePause: 1)
+        )
+        let attempt = Task { await bench.reasonForStopping() }
+        for await _ in shown {}
+
+        attempt.cancel()
+
+        #expect(await attempt.value == .cancelled)
+        #expect(await !bench.gate.isPaused)
+    }
+
     @Test("A cancellation is not reported as a failure of whoever noticed it")
     func cancellationErrors() async {
         let planning = TransferAction(ledger: TransferLedger(plans: [.failure(CancellationError())]))

@@ -1,0 +1,11 @@
+version: 1
+builder:
+  configs:
+    - documentation_targets:
+        - AssentKit
+        - AssentUI
+        - AssentLocalAuthentication
+        - AssentFoundationModels
+        - AssentAppIntents
+        - AssentChat
+        - AssentTesting

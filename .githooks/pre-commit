@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+
+if ! command -v swiftlint > /dev/null; then
+  echo "warning: SwiftLint is not installed, CI will check the style." >&2
+  exit 0
+fi
+git diff --cached --name-only --diff-filter=ACM -- '*.swift' | while IFS= read -r file; do
+  swiftlint lint --strict --quiet "$file"
+done

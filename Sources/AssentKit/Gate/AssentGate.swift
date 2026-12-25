@@ -171,6 +171,9 @@ private extension AssentGate {
         } catch {
             throw failure(.reviewFailed, error)
         }
+        guard !Task.isCancelled else {
+            throw AssentError(.cancelled)
+        }
         guard let answer else {
             throw AssentError(.expired)
         }

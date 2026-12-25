@@ -13,7 +13,7 @@ public struct IntentReviewer<Intent: AppIntent>: Reviewer {
         self.actionName = actionName
     }
 
-    public func decision(on review: Review) async throws -> Decision {
+    public func decision(on review: Review, from provenance: Provenance) async throws -> Decision {
         do {
             try await intent.requestConfirmation(actionName: actionName, dialog: "\(review.spokenText)")
             return .approve

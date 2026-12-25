@@ -26,11 +26,11 @@ public final class ReviewPresenter {
 }
 
 extension ReviewPresenter: Reviewer {
-    public func decision(on review: Review) async -> Decision {
+    public func decision(on review: Review, from provenance: Provenance) async -> Decision {
         if let current {
             answer(.decline, to: current.id)
         }
-        let presented = PresentedReview(review: review)
+        let presented = PresentedReview(review: review, provenance: provenance)
         return await withTaskCancellationHandler {
             await withCheckedContinuation { continuation in
                 guard !Task.isCancelled else {

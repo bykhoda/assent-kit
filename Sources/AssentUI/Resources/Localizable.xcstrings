@@ -49,6 +49,22 @@
           }
         }
       }
+    },
+    "Suggested by AI after it read text written by other people" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ИИ предложил это после того, как прочитал чужой текст"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ЖИ мұны басқа адамдардың мәтінін оқығаннан кейін ұсынды"
+          }
+        }
+      }
     }
   }
 }

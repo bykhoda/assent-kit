@@ -57,3 +57,32 @@ jobs:
         run: swift test --parallel
       - name: Build for iOS
         run: xcodebuild build -scheme AssentKit-Package -destination "generic/platform=iOS" -quiet
+
+  example:
+    name: Demo bank
+    if: github.event_name == 'workflow_dispatch' || !github.event.repository.private
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Test
+        shell: bash -eo pipefail {0}
+        run: |
+          udid=$(xcrun simctl list devices available --json | jq -er '
+            [.devices | to_entries | sort_by(.key) | reverse | .[]
+              | select(.key | contains("SimRuntime.iOS")) | .value[]
+              | select(.name | startswith("iPhone"))][0].udid')
+          xcodebuild test \
+            -project Examples/DemoBank/DemoBank.xcodeproj \
+            -scheme DemoBank \
+            -destination "id=$udid" \
+            -resultBundlePath "$RUNNER_TEMP/DemoBank.xcresult" \
+            -quiet
+      - name: Export screenshots
+        if: always()
+        run: xcrun xcresulttool export attachments --path "$RUNNER_TEMP/DemoBank.xcresult" --output-path screenshots
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        if: always()
+        with:
+          name: screenshots
+          path: screenshots

@@ -1,15 +1,20 @@
 #if canImport(SwiftUI)
-import AssentKit
 import SwiftUI
 
 struct WarningList: View {
-    let warnings: [DisplayText]
+    let warnings: [Text]
 
     var body: some View {
+        if !warnings.isEmpty {
+            list
+        }
+    }
+
+    private var list: some View {
         VStack(alignment: .leading, spacing: 8) {
             ForEach(Array(warnings.enumerated()), id: \.offset) { _, warning in
                 Label {
-                    Text(verbatim: warning.value)
+                    warning
                 } icon: {
                     Image(systemName: "exclamationmark.triangle.fill")
                         .foregroundStyle(.orange)

@@ -1,0 +1,501 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+
+/* Begin PBXBuildFile section */
+		A500000000000000000000C8 /* AssentKit in Frameworks */ = {isa = PBXBuildFile; productRef = A50000000000000000000064 /* AssentKit */; };
+		A500000000000000000000C9 /* AssentUI in Frameworks */ = {isa = PBXBuildFile; productRef = A50000000000000000000065 /* AssentUI */; };
+		A500000000000000000000CA /* AssentLocalAuthentication in Frameworks */ = {isa = PBXBuildFile; productRef = A50000000000000000000066 /* AssentLocalAuthentication */; };
+		A500000000000000000000CB /* AssentFoundationModels in Frameworks */ = {isa = PBXBuildFile; productRef = A50000000000000000000067 /* AssentFoundationModels */; };
+		A500000000000000000000CC /* AssentAppIntents in Frameworks */ = {isa = PBXBuildFile; productRef = A50000000000000000000068 /* AssentAppIntents */; };
+		A500000000000000000000CD /* AssentChat in Frameworks */ = {isa = PBXBuildFile; productRef = A50000000000000000000069 /* AssentChat */; };
+		A500000000000000000000DC /* AssentKit in Frameworks */ = {isa = PBXBuildFile; productRef = A50000000000000000000078 /* AssentKit */; };
+		A500000000000000000000DD /* AssentTesting in Frameworks */ = {isa = PBXBuildFile; productRef = A50000000000000000000079 /* AssentTesting */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A50000000000000000000191 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A50000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A50000000000000000000020;
+			remoteInfo = DemoBank;
+		};
+		A50000000000000000000192 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A50000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A50000000000000000000020;
+			remoteInfo = DemoBank;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		A50000000000000000000010 /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Base.xcconfig; sourceTree = "<group>"; };
+		A50000000000000000000011 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A50000000000000000000012 /* DemoBank.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DemoBank.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A50000000000000000000013 /* DemoBankTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DemoBankTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A50000000000000000000014 /* DemoBankUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DemoBankUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		A50000000000000000000003 /* DemoBank */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = DemoBank;
+			sourceTree = "<group>";
+		};
+		A50000000000000000000004 /* DemoBankTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = DemoBankTests;
+			sourceTree = "<group>";
+		};
+		A50000000000000000000005 /* DemoBankUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = DemoBankUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A50000000000000000000031 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A500000000000000000000C8 /* AssentKit in Frameworks */,
+				A500000000000000000000C9 /* AssentUI in Frameworks */,
+				A500000000000000000000CA /* AssentLocalAuthentication in Frameworks */,
+				A500000000000000000000CB /* AssentFoundationModels in Frameworks */,
+				A500000000000000000000CC /* AssentAppIntents in Frameworks */,
+				A500000000000000000000CD /* AssentChat in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A50000000000000000000035 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A500000000000000000000DC /* AssentKit in Frameworks */,
+				A500000000000000000000DD /* AssentTesting in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A50000000000000000000039 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A50000000000000000000002 = {
+			isa = PBXGroup;
+			children = (
+				A50000000000000000000003 /* DemoBank */,
+				A50000000000000000000004 /* DemoBankTests */,
+				A50000000000000000000005 /* DemoBankUITests */,
+				A50000000000000000000006 /* Configuration */,
+				A50000000000000000000007 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A50000000000000000000006 /* Configuration */ = {
+			isa = PBXGroup;
+			children = (
+				A50000000000000000000010 /* Base.xcconfig */,
+				A50000000000000000000011 /* Info.plist */,
+			);
+			path = Configuration;
+			sourceTree = "<group>";
+		};
+		A50000000000000000000007 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A50000000000000000000012 /* DemoBank.app */,
+				A50000000000000000000013 /* DemoBankTests.xctest */,
+				A50000000000000000000014 /* DemoBankUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A50000000000000000000020 /* DemoBank */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A50000000000000000000132 /* Build configuration list for PBXNativeTarget "DemoBank" */;
+			buildPhases = (
+				A50000000000000000000030 /* Sources */,
+				A50000000000000000000031 /* Frameworks */,
+				A50000000000000000000032 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				A50000000000000000000003 /* DemoBank */,
+			);
+			name = DemoBank;
+			packageProductDependencies = (
+				A50000000000000000000064 /* AssentKit */,
+				A50000000000000000000065 /* AssentUI */,
+				A50000000000000000000066 /* AssentLocalAuthentication */,
+				A50000000000000000000067 /* AssentFoundationModels */,
+				A50000000000000000000068 /* AssentAppIntents */,
+				A50000000000000000000069 /* AssentChat */,
+			);
+			productName = DemoBank;
+			productReference = A50000000000000000000012 /* DemoBank.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A50000000000000000000021 /* DemoBankTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A50000000000000000000136 /* Build configuration list for PBXNativeTarget "DemoBankTests" */;
+			buildPhases = (
+				A50000000000000000000034 /* Sources */,
+				A50000000000000000000035 /* Frameworks */,
+				A50000000000000000000036 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A5000000000000000000019B /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				A50000000000000000000004 /* DemoBankTests */,
+			);
+			name = DemoBankTests;
+			packageProductDependencies = (
+				A50000000000000000000078 /* AssentKit */,
+				A50000000000000000000079 /* AssentTesting */,
+			);
+			productName = DemoBankTests;
+			productReference = A50000000000000000000013 /* DemoBankTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		A50000000000000000000022 /* DemoBankUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A5000000000000000000013A /* Build configuration list for PBXNativeTarget "DemoBankUITests" */;
+			buildPhases = (
+				A50000000000000000000038 /* Sources */,
+				A50000000000000000000039 /* Frameworks */,
+				A5000000000000000000003A /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A5000000000000000000019C /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				A50000000000000000000005 /* DemoBankUITests */,
+			);
+			name = DemoBankUITests;
+			packageProductDependencies = (
+			);
+			productName = DemoBankUITests;
+			productReference = A50000000000000000000014 /* DemoBankUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A50000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2660;
+				LastUpgradeCheck = 2660;
+				TargetAttributes = {
+					A50000000000000000000020 = {
+						CreatedOnToolsVersion = 26.6;
+					};
+					A50000000000000000000021 = {
+						CreatedOnToolsVersion = 26.6;
+						TestTargetID = A50000000000000000000020;
+					};
+					A50000000000000000000022 = {
+						CreatedOnToolsVersion = 26.6;
+						TestTargetID = A50000000000000000000020;
+					};
+				};
+			};
+			buildConfigurationList = A5000000000000000000012E /* Build configuration list for PBXProject "DemoBank" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				ru,
+				Base,
+			);
+			mainGroup = A50000000000000000000002;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				A5000000000000000000005A /* XCLocalSwiftPackageReference "../.." */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = A50000000000000000000007 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A50000000000000000000020 /* DemoBank */,
+				A50000000000000000000021 /* DemoBankTests */,
+				A50000000000000000000022 /* DemoBankUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A50000000000000000000032 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A50000000000000000000036 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A5000000000000000000003A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A50000000000000000000030 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A50000000000000000000034 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A50000000000000000000038 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A5000000000000000000019B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A50000000000000000000020 /* DemoBank */;
+			targetProxy = A50000000000000000000191 /* PBXContainerItemProxy */;
+		};
+		A5000000000000000000019C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A50000000000000000000020 /* DemoBank */;
+			targetProxy = A50000000000000000000192 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		A5000000000000000000012C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		A5000000000000000000012D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 6.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		A50000000000000000000130 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = A50000000000000000000010 /* Base.xcconfig */;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+		A50000000000000000000134 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.bykhoda.DemoBankTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/DemoBank.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/DemoBank";
+			};
+			name = Debug;
+		};
+		A50000000000000000000138 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.bykhoda.DemoBankUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = DemoBank;
+			};
+			name = Debug;
+		};
+		A50000000000000000000131 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = A50000000000000000000010 /* Base.xcconfig */;
+			buildSettings = {
+			};
+			name = Release;
+		};
+		A50000000000000000000135 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.bykhoda.DemoBankTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/DemoBank.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/DemoBank";
+			};
+			name = Release;
+		};
+		A50000000000000000000139 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.bykhoda.DemoBankUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = DemoBank;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A5000000000000000000012E /* Build configuration list for PBXProject "DemoBank" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A5000000000000000000012C /* Debug */,
+				A5000000000000000000012D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A50000000000000000000132 /* Build configuration list for PBXNativeTarget "DemoBank" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A50000000000000000000130 /* Debug */,
+				A50000000000000000000131 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A50000000000000000000136 /* Build configuration list for PBXNativeTarget "DemoBankTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A50000000000000000000134 /* Debug */,
+				A50000000000000000000135 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A5000000000000000000013A /* Build configuration list for PBXNativeTarget "DemoBankUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A50000000000000000000138 /* Debug */,
+				A50000000000000000000139 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		A5000000000000000000005A /* XCLocalSwiftPackageReference "../.." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../..;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		A50000000000000000000064 /* AssentKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = AssentKit;
+		};
+		A50000000000000000000065 /* AssentUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = AssentUI;
+		};
+		A50000000000000000000066 /* AssentLocalAuthentication */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = AssentLocalAuthentication;
+		};
+		A50000000000000000000067 /* AssentFoundationModels */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = AssentFoundationModels;
+		};
+		A50000000000000000000068 /* AssentAppIntents */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = AssentAppIntents;
+		};
+		A50000000000000000000069 /* AssentChat */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = AssentChat;
+		};
+		A50000000000000000000078 /* AssentKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = AssentKit;
+		};
+		A50000000000000000000079 /* AssentTesting */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = AssentTesting;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = A50000000000000000000001 /* Project object */;
+}

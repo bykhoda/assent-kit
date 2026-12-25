@@ -90,7 +90,7 @@ private extension AssentGate {
             }
             let shown = action.review(of: plan)
             review = shown
-            try await ask(about: shown, requirement: requirement, through: channel)
+            try await ask(about: shown, from: proposal.provenance, requirement: requirement, through: channel)
             guard try await makePlan(action, for: proposal.arguments) == plan else {
                 throw AssentError(.planChanged)
             }
@@ -121,12 +121,17 @@ private extension AssentGate {
         }
     }
 
-    func ask(about review: Review, requirement: Requirement, through channel: ApprovalChannel) async throws(AssentError) {
+    func ask(
+        about review: Review,
+        from provenance: Provenance,
+        requirement: Requirement,
+        through channel: ApprovalChannel
+    ) async throws(AssentError) {
         guard review.isReadable else {
             throw AssentError(.unreadableReview)
         }
         let stopwatch = startStopwatch()
-        guard try await decision(on: review, from: channel.reviewer) == .approve else {
+        guard try await decision(on: review, from: provenance, by: channel.reviewer) == .approve else {
             declinesInARow += 1
             throw AssentError(.declined)
         }
@@ -139,9 +144,13 @@ private extension AssentGate {
         }
     }
 
-    func decision(on review: Review, from reviewer: any Reviewer) async throws(AssentError) -> Decision {
+    func decision(
+        on review: Review,
+        from provenance: Provenance,
+        by reviewer: any Reviewer
+    ) async throws(AssentError) -> Decision {
         do {
-            return try await reviewer.decision(on: review)
+            return try await reviewer.decision(on: review, from: provenance)
         } catch {
             throw failure(.reviewFailed, error)
         }
@@ -165,7 +174,6 @@ private extension AssentGate {
         action: ActionName,
         proposal: Proposal<Arguments>
     ) async throws(AssentError) {
-        approvedProposals.insert(proposal.id)
         let entry = JournalEntry(
             proposalID: proposal.id,
             action: action,
@@ -178,6 +186,7 @@ private extension AssentGate {
         } catch {
             throw AssentError(.journalUnavailable, underlying: error)
         }
+        approvedProposals.insert(proposal.id)
     }
 
     /// The action is already over here, so a journal that fails must not change what the caller is told.

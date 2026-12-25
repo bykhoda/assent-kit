@@ -8,12 +8,14 @@ public struct ReviewSheet: View {
     static let armingDelay: Duration = .milliseconds(600)
 
     private let review: Review
+    private let provenance: Provenance
     private let onDecision: (Decision) -> Void
 
     @State private var isArmed = false
 
-    public init(review: Review, onDecision: @escaping (Decision) -> Void) {
+    public init(review: Review, provenance: Provenance, onDecision: @escaping (Decision) -> Void) {
         self.review = review
+        self.provenance = provenance
         self.onDecision = onDecision
     }
 
@@ -23,9 +25,7 @@ public struct ReviewSheet: View {
                 Text(verbatim: review.title.value)
                     .font(.title2.bold())
                     .accessibilityAddTraits(.isHeader)
-                if !review.warnings.isEmpty {
-                    WarningList(warnings: review.warnings)
-                }
+                WarningList(warnings: warnings)
                 if !review.fields.isEmpty {
                     FieldList(fields: review.fields)
                 }
@@ -41,6 +41,13 @@ public struct ReviewSheet: View {
             try? await Task.sleep(for: Self.armingDelay)
             isArmed = !Task.isCancelled
         }
+    }
+
+    private var warnings: [Text] {
+        let injected = provenance == .model(readUntrustedContent: true)
+            ? [Text("Suggested by AI after it read text written by other people", bundle: .module)]
+            : []
+        return injected + review.warnings.map { Text(verbatim: $0.value) }
     }
 
     private var buttons: some View {

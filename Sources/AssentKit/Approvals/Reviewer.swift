@@ -2,5 +2,6 @@
 ///
 /// A reviewer is trusted: it must not answer on its own. Anything short of a clear yes is ``Decision/decline``.
 public protocol Reviewer: Sendable {
-    func decision(on review: Review) async throws -> Decision
+    /// - Parameter provenance: Where the proposal came from. Say so when a model had read untrusted content.
+    func decision(on review: Review, from provenance: Provenance) async throws -> Decision
 }

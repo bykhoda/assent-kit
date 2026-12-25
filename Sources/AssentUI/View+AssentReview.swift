@@ -13,7 +13,7 @@ private struct ReviewSheetModifier: ViewModifier {
 
     func body(content: Content) -> some View {
         content.sheet(item: presented) { presented in
-            ReviewSheet(review: presented.review) { decision in
+            ReviewSheet(review: presented.review, provenance: presented.provenance) { decision in
                 presenter.answer(decision, to: presented.id)
             }
         }

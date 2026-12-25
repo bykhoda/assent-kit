@@ -132,6 +132,7 @@ struct AssentGateTests {
         try await bench.run(action, proposal: Proposal(TransferArguments(), provenance: provenance))
 
         #expect(await bench.authenticator.reasons.count == authentications)
+        #expect(await bench.reviewer.provenances == [provenance])
         #expect(await bench.events.first == .approved(action.review, authenticated: authentications == 1))
     }
 
@@ -160,12 +161,16 @@ struct AssentGateTests {
         let action = TransferAction()
         let channel = ApprovalChannel(reviewer: ReviewerSpy(), authenticator: AuthenticatorSpy())
 
-        do {
-            _ = try await gate.run(action, proposal: Proposal(TransferArguments(), provenance: .person), through: channel)
-            Issue.record("An unrecorded approval was carried out")
-        } catch {
-            #expect(error.reason == .journalUnavailable)
-            #expect(error.underlying is FailingJournal.Failure)
+        let proposal = Proposal(TransferArguments(), provenance: .person)
+
+        for _ in 0..<2 {
+            do {
+                _ = try await gate.run(action, proposal: proposal, through: channel)
+                Issue.record("An unrecorded approval was carried out")
+            } catch {
+                #expect(error.reason == .journalUnavailable)
+                #expect(error.underlying is FailingJournal.Failure)
+            }
         }
         #expect(await action.ledger.receipts.isEmpty)
     }

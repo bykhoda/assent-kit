@@ -8,7 +8,7 @@ import Testing
 struct ReviewPresenterTests {
     private func present(_ title: DisplayText, in presenter: ReviewPresenter) async throws -> (PresentedReview, Task<Decision, Never>) {
         let previous = presenter.current?.id
-        let decision = Task { await presenter.decision(on: Review(title: title)) }
+        let decision = Task { await presenter.decision(on: Review(title: title), from: .assistant) }
         while presenter.current == nil || presenter.current?.id == previous {
             await Task.yield()
         }
@@ -20,6 +20,7 @@ struct ReviewPresenterTests {
         let presenter = ReviewPresenter()
         let (review, decision) = try await present("Transfer", in: presenter)
         #expect(review.review.title == "Transfer")
+        #expect(review.provenance == .assistant)
 
         presenter.answer(answer, to: review.id)
 
@@ -57,7 +58,7 @@ struct ReviewPresenterTests {
         let presenter = ReviewPresenter()
         let decision = Task {
             withUnsafeCurrentTask { $0?.cancel() }
-            return await presenter.decision(on: Review(title: "Transfer"))
+            return await presenter.decision(on: Review(title: "Transfer"), from: .person)
         }
 
         #expect(await decision.value == .decline)

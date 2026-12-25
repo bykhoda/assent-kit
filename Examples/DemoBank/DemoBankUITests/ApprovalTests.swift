@@ -25,7 +25,9 @@ final class ApprovalTests: XCTestCase {
         wait(for: [expectation(for: NSPredicate(format: "isEnabled == true"), evaluatedWith: button)], timeout: 5)
     }
 
+    /// Waits for animations: a picture taken in the middle of one shows a state nobody sees.
     private func keepScreenshot(_ name: String) {
+        Thread.sleep(forTimeInterval: 1.5)
         let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         attachment.name = name
         attachment.lifetime = .keepAlways

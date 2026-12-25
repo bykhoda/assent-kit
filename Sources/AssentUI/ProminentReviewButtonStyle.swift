@@ -2,17 +2,38 @@
 import SwiftUI
 
 struct ProminentReviewButtonStyle: ButtonStyle {
-    @Environment(\.isEnabled) private var isEnabled
-
     func makeBody(configuration: Configuration) -> some View {
-        configuration.label
+        ProminentReviewButton(label: configuration.label, isPressed: configuration.isPressed)
+    }
+}
+
+private struct ProminentReviewButton<Label: View>: View {
+    let label: Label
+    let isPressed: Bool
+
+    @Environment(\.isEnabled) private var isEnabled
+    @Environment(\.colorScheme) private var colorScheme
+
+    var body: some View {
+        label
             .font(.body.weight(.semibold))
-            .foregroundStyle(Color.reviewCanvas)
+            .foregroundStyle(colorScheme == .dark ? .black : .white)
             .frame(maxWidth: .infinity, minHeight: 56)
-            .background(Color.primary, in: .capsule)
+            .background {
+                Capsule().fill(ink.opacity(strength))
+            }
             .contentShape(.capsule)
-            .opacity(isEnabled ? (configuration.isPressed ? 0.8 : 1) : 0.3)
-            .animation(.easeOut(duration: 0.2), value: isEnabled)
+    }
+
+    private var ink: Color {
+        colorScheme == .dark ? .white : .black
+    }
+
+    private var strength: Double {
+        guard isEnabled else {
+            return 0.25
+        }
+        return isPressed ? 0.75 : 1
     }
 }
 #endif

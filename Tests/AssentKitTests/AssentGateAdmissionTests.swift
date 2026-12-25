@@ -90,6 +90,26 @@ struct AssentGateAdmissionTests {
         #expect(await bench.reasonForStopping() == reason)
     }
 
+    @Test("A review nobody answers is withdrawn")
+    func unanswered() async {
+        let clock = ManualClock()
+        let bench = Bench(
+            reviewer: ReviewerSpy { _ in
+                clock.advance(by: .seconds(11))
+                while !Task.isCancelled {
+                    await Task.yield()
+                }
+                return .decline
+            },
+            limits: GateLimits(reviewLifetime: .seconds(10), declinesBeforePause: 1),
+            clock: clock
+        )
+
+        #expect(await bench.reasonForStopping() == .expired)
+        #expect(await !bench.gate.isPaused)
+        #expect(await bench.events.count == 1)
+    }
+
     @Test("The usual limits are two minutes and three refusals")
     func standardLimits() {
         #expect(GateLimits.standard.reviewLifetime == .seconds(120))
@@ -98,13 +118,13 @@ struct AssentGateAdmissionTests {
 
     @Test("A cancelled task approves nothing")
     func cancelled() async {
-        let bench = Bench(reviewer: ReviewerSpy { _ in
-            withUnsafeCurrentTask { $0?.cancel() }
-            return .approve
-        })
+        let bench = Bench()
         let action = TransferAction()
 
-        let reason = await Task { await bench.reasonForStopping(action) }.value
+        let reason = await Task {
+            withUnsafeCurrentTask { $0?.cancel() }
+            return await bench.reasonForStopping(action)
+        }.value
 
         #expect(reason == .cancelled)
         #expect(await action.ledger.receipts.isEmpty)

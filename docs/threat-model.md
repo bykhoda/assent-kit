@@ -19,7 +19,7 @@ Who is not trusted: the model, everything it has read, and everything it writes.
 | A blank label hides what is being approved | A review with an empty title, label or value is not shown | `unreadableReview` |
 | The model asks again and again until the person gives in | One review at a time, and a pause after three refusals in a row that only the app can lift | `busy`, `paused` |
 | The sheet appears under a finger that was about to tap something else | The button works after 0.6 s | |
-| The phone is left with a review open | The review expires after two minutes | `lifetime` |
+| The phone is left with a review open | The review is withdrawn after two minutes | `lifetime`, `unanswered` |
 | An answer to one review is applied to the next | Answers carry the id of the review | `staleAnswer` |
 | An action without a trace | The approval is recorded before the action starts | `journalFails` |
 | The model learns internals from error messages | It gets fixed sentences. Only `ProposalProblem` is passed on | `otherErrors` |
@@ -30,6 +30,7 @@ Who is not trusted: the model, everything it has read, and everything it writes.
 ## Not covered
 
 - **A person who approves without reading.** Keep reviews short, and ask only about things that matter.
+- **Look-alike letters.** A Cyrillic “а” in a Latin name is not marked. Show the account next to the name.
 - **What the model reads.** The library guards actions, not data. A model that sees the account can repeat it to its server.
 - **Read-only tools.** They run without asking. A tool that sends its arguments somewhere is not read-only, make it an action.
 - **A wrong plan.** If `plan(for:)` copies the model's text instead of looking it up, the review shows the model's words as facts. Use `.unverified` for anything the app did not check.

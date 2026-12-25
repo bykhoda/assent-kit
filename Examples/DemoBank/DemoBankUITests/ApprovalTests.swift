@@ -51,6 +51,6 @@ final class ApprovalTests: XCTestCase {
         keepScreenshot("hijacked-ru")
         decline.tap()
 
-        waitForText("label BEGINSWITH 'Nothing was done'", in: app)
+        waitForText("label BEGINSWITH 'Отменено'", in: app)
     }
 }

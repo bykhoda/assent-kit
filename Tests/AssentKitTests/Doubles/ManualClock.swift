@@ -30,5 +30,11 @@ final class ManualClock: Clock, @unchecked Sendable {
         lock.withLock { instant = instant.advanced(by: duration) }
     }
 
-    func sleep(until deadline: Instant, tolerance: Duration?) async throws {}
+    /// Wakes after the deadline and not at it, so that a test of the exact moment has one outcome.
+    func sleep(until deadline: Instant, tolerance: Duration?) async throws {
+        while now <= deadline {
+            try Task.checkCancellation()
+            await Task.yield()
+        }
+    }
 }

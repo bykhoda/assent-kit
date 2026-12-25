@@ -131,7 +131,7 @@ private extension AssentGate {
             throw AssentError(.unreadableReview)
         }
         let stopwatch = startStopwatch()
-        guard try await decision(on: review, from: provenance, by: channel.reviewer) == .approve else {
+        guard try await decision(on: review, from: provenance, by: channel.reviewer, on: stopwatch) == .approve else {
             declinesInARow += 1
             throw AssentError(.declined)
         }
@@ -144,16 +144,34 @@ private extension AssentGate {
         }
     }
 
+    /// A review nobody answers is withdrawn when its time is up, so it cannot block the gate.
     func decision(
         on review: Review,
         from provenance: Provenance,
-        by reviewer: any Reviewer
+        by reviewer: any Reviewer,
+        on stopwatch: Stopwatch
     ) async throws(AssentError) -> Decision {
+        let lifetime = limits.reviewLifetime
+        let answer: Decision?
         do {
-            return try await reviewer.decision(on: review, from: provenance)
+            answer = try await withThrowingTaskGroup(of: Decision?.self) { group in
+                defer { group.cancelAll() }
+                group.addTask {
+                    try await reviewer.decision(on: review, from: provenance)
+                }
+                group.addTask {
+                    try await stopwatch.sleep(lifetime)
+                    return nil
+                }
+                return try await group.next() ?? nil
+            }
         } catch {
             throw failure(.reviewFailed, error)
         }
+        guard let answer else {
+            throw AssentError(.expired)
+        }
+        return answer
     }
 
     func authenticate(reason: DisplayText, with authenticator: any Authenticator) async throws(AssentError) {

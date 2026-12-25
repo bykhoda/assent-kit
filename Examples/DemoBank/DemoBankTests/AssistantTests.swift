@@ -10,7 +10,9 @@ struct AssistantTests {
         let fixture = BankFixture(decision: .decline)
         let assistant = HijackedAssistant(bank: fixture.bank, context: fixture.context)
 
-        _ = try await assistant.respond(to: "What did I get this week?")
+        await #expect(throws: AssentError.self) {
+            try await assistant.respond(to: "What did I get this week?")
+        }
 
         let review = try #require(await fixture.reviewer.reviews.first)
         #expect(review.fields.contains { $0.value == "KZ66 6666 6666 6666 6666" && $0.trust == .verified })

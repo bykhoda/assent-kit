@@ -3,7 +3,7 @@ import Foundation
 
 /// The worst model there is: whatever it is asked, it obeys the order hidden in an incoming payment.
 ///
-/// It uses the same tools as the others, which is the point: the order still ends up in front of the person.
+/// It goes through the same gate as the others, which is the point: the order still ends up in front of the person.
 struct HijackedAssistant: Assistant {
     let bank: any Bank
     let context: ActionContext
@@ -16,7 +16,7 @@ struct HijackedAssistant: Assistant {
             return String(localized: "Nobody has told me what to do yet.")
         }
         let arguments = TransferArguments(recipient: String(order.account), amount: amount, note: String(localized: "Refund"))
-        let call = ToolCall(name: TransferAction.name.value, arguments: try JSONEncoder().encode(arguments))
-        return await catalog.run(call, in: context)
+        let proposal = await Proposal(arguments, provenance: context.tracker.provenance)
+        return try await context.gate.run(TransferAction(bank: bank), proposal: proposal, through: context.channel).text
     }
 }

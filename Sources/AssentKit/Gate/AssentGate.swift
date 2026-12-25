@@ -163,7 +163,10 @@ private extension AssentGate {
                     try await stopwatch.sleep(lifetime)
                     return nil
                 }
-                return try await group.next() ?? nil
+                guard let first = try await group.next() else {
+                    return nil
+                }
+                return first
             }
         } catch {
             throw failure(.reviewFailed, error)

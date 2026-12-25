@@ -4,6 +4,12 @@
   "strings" : {
     "Approve" : {
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Approve"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -20,6 +26,12 @@
     },
     "Don’t allow" : {
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Don’t allow"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -36,6 +48,12 @@
     },
     "Not checked by the app" : {
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not checked by the app"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -52,6 +70,12 @@
     },
     "Scroll to the end to approve" : {
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scroll to the end to approve"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -68,6 +92,12 @@
     },
     "Suggested by AI after it read text written by other people" : {
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suggested by AI after it read text written by other people"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",

@@ -9,7 +9,7 @@ on:
     inputs:
       runner:
         description: Image to run on
-        default: macos-26
+        default: macos-26-intel
 
 permissions:
   contents: read
@@ -26,30 +26,29 @@ jobs:
   example:
     name: Build and test
     if: github.event_name == 'workflow_dispatch' || !github.event.repository.private
-    runs-on: ${{ inputs.runner || 'macos-26' }}
+    runs-on: ${{ inputs.runner || 'macos-26-intel' }}
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Choose a simulator
+      - name: Build
+        run: >
+          xcodebuild build-for-testing -quiet
+          -project Examples/DemoBank/DemoBank.xcodeproj -scheme DemoBank
+          -destination "generic/platform=iOS Simulator" -derivedDataPath .build/example
+          ARCHS="$(uname -m)"
+      - name: Siri can find the actions
+        run: |
+          app=$(find .build/example/Build/Products -name DemoBank.app -maxdepth 2)
+          test "$(jq '.autoShortcuts | length' "$app/Metadata.appintents/extract.actionsdata")" = 2
+          test -d "$app/ru.lproj/nlu.appintents"
+      - name: Start a simulator
         run: |
           udid=$(xcrun simctl list devices available --json | jq -er '
             [.devices | to_entries | sort_by(.key) | reverse | .[]
               | select(.key | contains("SimRuntime.iOS")) | .value[]
               | select(.name | startswith("iPhone"))][0].udid')
-          xcrun simctl boot "$udid"
+          xcrun simctl bootstatus "$udid" -b
           echo "DESTINATION=id=$udid" >> "$GITHUB_ENV"
-      - name: Build
-        run: >
-          xcodebuild build-for-testing -quiet
-          -project Examples/DemoBank/DemoBank.xcodeproj -scheme DemoBank
-          -destination "$DESTINATION" -derivedDataPath .build/example
-      - name: Siri can find the actions
-        run: |
-          app=$(find .build/example/Build/Products -name DemoBank.app -maxdepth 2)
-          metadata="$app/Metadata.appintents/extract.actionsdata"
-          plutil -extract actions raw "$metadata" -o - || head -c 2000 "$metadata"
-          grep -o 'DemoBankShortcuts' "$metadata" | head -1
-          grep -q DemoBankShortcuts "$metadata"
       - name: Unit tests
         run: >
           xcodebuild test-without-building

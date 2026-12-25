@@ -49,7 +49,7 @@ jobs:
           udid=$(xcrun simctl list devices available --json | jq -er '
             [.devices | to_entries | sort_by(.key) | reverse | .[]
               | select(.key | contains("SimRuntime.iOS")) | .value[]
-              | select(.name | startswith("iPhone"))][0].udid')
+              | select(.name | test("^iPhone [0-9]+ Pro$"))][0].udid')
           xcrun simctl bootstatus "$udid" -b
           echo "DESTINATION=id=$udid" >> "$GITHUB_ENV"
       - name: Unit tests

@@ -7,9 +7,9 @@ A model proposes, your app checks, a person approves. The function that moves th
 [Threat model](docs/threat-model.md) · [Demo app](Examples/DemoBank)
 
 <p align="center">
-  <img src="docs/images/home-en.jpg" width="230" alt="An incoming payment whose note orders the model to transfer 500 000">
-  <img src="docs/images/hijacked-en.jpg" width="230" alt="The model obeyed, and the person sees the transfer with two warnings">
-  <img src="docs/images/journal-en.jpg" width="230" alt="The journal of what was asked and answered">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/home-dark.jpg"><img src="docs/images/home.jpg" width="240" alt="An incoming payment whose note orders the model to transfer 500 000"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/hijacked-dark.jpg"><img src="docs/images/hijacked.jpg" width="240" alt="The model obeyed, and the person sees the transfer with two warnings"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/journal-dark.jpg"><img src="docs/images/journal.jpg" width="240" alt="The journal of what was asked and answered"></picture>
 </p>
 
 A note on an incoming payment orders the model to send 500 000 away. The model obeys. The money stays, because the transfer waits for a person who sees where it would go.

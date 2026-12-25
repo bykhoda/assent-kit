@@ -56,7 +56,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        runner: [macos-26, xcode-27]
+        runner: [macos-26-intel, xcode-27]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Versions
@@ -64,10 +64,10 @@ jobs:
       - name: Test
         run: swift test --parallel
       - name: Code in the README compiles
-        if: matrix.runner == 'macos-26'
+        if: matrix.runner == 'macos-26-intel'
         run: tools/check-documentation.sh
       - name: Documentation has no broken links
-        if: matrix.runner == 'macos-26'
+        if: matrix.runner == 'macos-26-intel'
         run: make docs DOCC_FLAGS=--warnings-as-errors
       - name: Build for iOS
         run: xcodebuild build -scheme AssentKit-Package -destination "generic/platform=iOS" -quiet

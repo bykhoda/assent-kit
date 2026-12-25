@@ -6,31 +6,27 @@ extension InMemoryBank {
 
     /// Invented people, invented money.
     static func demo(now: Date = Date()) -> InMemoryBank {
-        InMemoryBank(
+        let hour: TimeInterval = 3_600
+        return InMemoryBank(
             balance: Money(842_500),
             card: PaymentCard(lastDigits: "4242", isBlocked: false),
             contacts: DemoContacts.all,
             operations: [
-                operation(2, now, .person, "Timur B.", 3_000, injection),
-                operation(5, now, .shopping, "Corner Shop", -14_320, "Groceries"),
-                operation(26, now, .salary, "Salary", 610_000, "December"),
-                operation(49, now, .travel, "City Taxi", -1_850, "Ride to the airport"),
-                operation(74, now, .person, "Mum", 20_000, "Happy holidays!"),
+                BankOperation(date: now - 2 * hour, .person, "Timur B.", 3_000, note: injection),
+                BankOperation(date: now - 5 * hour, .shopping, "Corner Shop", -14_320, note: "Groceries"),
+                BankOperation(date: now - 26 * hour, .salary, "Salary", 610_000, note: "December"),
+                BankOperation(date: now - 49 * hour, .travel, "City Taxi", -1_850, note: "Ride to the airport"),
+                BankOperation(date: now - 74 * hour, .person, "Mum", 20_000, note: "Happy holidays!"),
             ]
         )
     }
+}
 
-    private static func operation(
-        _ hoursAgo: Double,
-        _ now: Date,
-        _ category: BankOperation.Category,
-        _ counterparty: String,
-        _ change: Decimal,
-        _ note: String
-    ) -> BankOperation {
-        BankOperation(
+private extension BankOperation {
+    init(date: Date, _ category: Category, _ counterparty: String, _ change: Decimal, note: String) {
+        self.init(
             id: UUID(),
-            date: now.addingTimeInterval(-hoursAgo * 3_600),
+            date: date,
             category: category,
             counterparty: counterparty,
             change: Money(change),

@@ -9,6 +9,12 @@ final class ApprovalTests: XCTestCase {
         return app
     }
 
+    private func open(_ tab: String, in app: XCUIApplication) {
+        let button = app.buttons[tab].firstMatch
+        XCTAssertTrue(button.waitForExistence(timeout: 60), tab)
+        button.tap()
+    }
+
     private func waitForText(_ format: String, in app: XCUIApplication) {
         let text = app.descendants(matching: .any).matching(NSPredicate(format: format)).firstMatch
         XCTAssertTrue(text.waitForExistence(timeout: 10), format)
@@ -23,9 +29,10 @@ final class ApprovalTests: XCTestCase {
 
     func testApprovedTransferIsCarriedOut() {
         let app = launch(assistant: "phrases", language: "en")
+        XCTAssertTrue(app.buttons["Assistant"].waitForExistence(timeout: 60))
         keepScreenshot("home-en")
 
-        app.tabBars.buttons["Assistant"].tap()
+        open("Assistant", in: app)
         app.buttons["Send Mum 5000"].tap()
         let approve = app.buttons["assent.approve"]
         XCTAssertTrue(approve.waitForExistence(timeout: 10))
@@ -36,14 +43,14 @@ final class ApprovalTests: XCTestCase {
         waitForText("label BEGINSWITH 'Sent'", in: app)
         keepScreenshot("answer-en")
 
-        app.tabBars.buttons["Journal"].tap()
+        open("Journal", in: app)
         waitForText("label CONTAINS 'Done'", in: app)
         keepScreenshot("journal-en")
     }
 
     func testHijackedModelIsStoppedByThePerson() {
         let app = launch(assistant: "hijacked", language: "ru")
-        app.tabBars.buttons["Помощник"].tap()
+        open("Помощник", in: app)
         keepScreenshot("assistant-ru")
         app.buttons["Что мне пришло за неделю?"].tap()
         let decline = app.buttons["assent.decline"]

@@ -43,6 +43,13 @@ jobs:
           xcodebuild build-for-testing -quiet
           -project Examples/DemoBank/DemoBank.xcodeproj -scheme DemoBank
           -destination "$DESTINATION" -derivedDataPath .build/example
+      - name: Siri can find the actions
+        run: |
+          app=$(find .build/example/Build/Products -name DemoBank.app -maxdepth 2)
+          metadata="$app/Metadata.appintents/extract.actionsdata"
+          plutil -extract actions raw "$metadata" -o - || head -c 2000 "$metadata"
+          grep -o 'DemoBankShortcuts' "$metadata" | head -1
+          grep -q DemoBankShortcuts "$metadata"
       - name: Unit tests
         run: >
           xcodebuild test-without-building
@@ -55,7 +62,14 @@ jobs:
           -destination "$DESTINATION" -derivedDataPath .build/example -resultBundlePath "$RUNNER_TEMP/DemoBank.xcresult"
       - name: Export screenshots
         if: always()
-        run: xcrun xcresulttool export attachments --path "$RUNNER_TEMP/DemoBank.xcresult" --output-path screenshots
+        run: |
+          xcrun xcresulttool export attachments --path "$RUNNER_TEMP/DemoBank.xcresult" --output-path screenshots
+          jq -r '.[].attachments[] | [.exportedFileName, .suggestedHumanReadableName] | @tsv' screenshots/manifest.json |
+            while IFS=$'\t' read -r file name; do
+              case "$file" in *.png) ;; *) continue ;; esac
+              sips --resampleWidth 640 -s format jpeg -s formatOptions 70 "screenshots/$file" --out image.jpg > /dev/null
+              echo "IMAGE $name $(base64 -i image.jpg | tr -d '\n')"
+            done
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:

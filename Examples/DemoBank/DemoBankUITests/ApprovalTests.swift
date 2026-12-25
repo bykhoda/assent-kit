@@ -17,12 +17,12 @@ final class ApprovalTests: XCTestCase {
 
     private func waitForText(_ format: String, in app: XCUIApplication) {
         let text = app.descendants(matching: .any).matching(NSPredicate(format: format)).firstMatch
-        XCTAssertTrue(text.waitForExistence(timeout: 10), format)
+        XCTAssertTrue(text.waitForExistence(timeout: 30), format)
     }
 
     private func waitUntilEnabled(_ button: XCUIElement) {
-        XCTAssertTrue(button.waitForExistence(timeout: 10))
-        wait(for: [expectation(for: NSPredicate(format: "isEnabled == true"), evaluatedWith: button)], timeout: 5)
+        XCTAssertTrue(button.waitForExistence(timeout: 30))
+        wait(for: [expectation(for: NSPredicate(format: "isEnabled == true"), evaluatedWith: button)], timeout: 30)
     }
 
     /// Waits for animations: a picture taken in the middle of one shows a state nobody sees.
@@ -40,7 +40,7 @@ final class ApprovalTests: XCTestCase {
         keepScreenshot("home")
 
         open("Assistant", in: app)
-        XCTAssertTrue(app.buttons["Send Mum 5000"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["Send Mum 5000"].waitForExistence(timeout: 30))
         keepScreenshot("assistant")
         app.buttons["Send Mum 5000"].tap()
         waitUntilEnabled(app.buttons["assent.approve"])

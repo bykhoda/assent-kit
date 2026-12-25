@@ -4,7 +4,7 @@ Let an AI assistant act inside your iOS app without letting it act alone.
 
 A model proposes, your app checks, a person approves. The function that moves the money takes an approval that only the library can create, so **code that skips the person does not compile**.
 
-[Русская версия](README.ru.md) · [Threat model](docs/threat-model.md) · [Demo app](Examples/DemoBank)
+[Threat model](docs/threat-model.md) · [Demo app](Examples/DemoBank)
 
 <p align="center">
   <img src="docs/images/home-en.jpg" width="230" alt="An incoming payment whose note orders the model to transfer 500 000">

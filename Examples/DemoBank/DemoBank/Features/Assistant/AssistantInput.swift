@@ -15,7 +15,7 @@ struct AssistantInput: View {
                     .font(.system(size: 17, weight: .semibold))
                     .foregroundStyle(Color(uiColor: .systemBackground))
                     .frame(width: 40, height: 40)
-                    .background(.primary, in: .circle)
+                    .background(Color.primary, in: .circle)
             }
             .buttonStyle(.plain)
             .opacity(viewModel.canSend ? 1 : 0.3)

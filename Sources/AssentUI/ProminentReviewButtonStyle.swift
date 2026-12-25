@@ -9,7 +9,7 @@ struct ProminentReviewButtonStyle: ButtonStyle {
             .font(.body.weight(.semibold))
             .foregroundStyle(Color.reviewCanvas)
             .frame(maxWidth: .infinity, minHeight: 56)
-            .background(.primary, in: .capsule)
+            .background(Color.primary, in: .capsule)
             .contentShape(.capsule)
             .opacity(isEnabled ? (configuration.isPressed ? 0.8 : 1) : 0.3)
             .animation(.easeOut(duration: 0.2), value: isEnabled)

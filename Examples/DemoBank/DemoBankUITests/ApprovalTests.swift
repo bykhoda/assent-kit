@@ -54,14 +54,10 @@ final class ApprovalTests: XCTestCase {
     }
 
     func testHijackedModelIsStoppedByThePerson() {
-        XCUIDevice.shared.appearance = .dark
-        defer { XCUIDevice.shared.appearance = .light }
         let app = launch(assistant: "hijacked")
         open("Assistant", in: app)
         app.buttons["What did I get this week?"].tap()
         waitUntilEnabled(app.buttons["assent.approve"])
-        keepScreenshot("hijacked-dark")
-        XCUIDevice.shared.appearance = .light
         keepScreenshot("hijacked")
         app.buttons["assent.decline"].tap()
 

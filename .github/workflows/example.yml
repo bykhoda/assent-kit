@@ -65,15 +65,22 @@ jobs:
       - name: Export screenshots
         if: always()
         run: xcrun xcresulttool export attachments --path "$RUNNER_TEMP/DemoBank.xcresult" --output-path screenshots
-      - name: Print screenshots
-        if: always() && inputs.print-screenshots
+      - name: Repeat in dark mode and print screenshots
+        if: inputs.print-screenshots
         run: |
-          jq -r '.[].attachments[] | [.exportedFileName, .suggestedHumanReadableName] | @tsv' screenshots/manifest.json |
-            while IFS=$'\t' read -r file name; do
-              case "$file" in *.png) ;; *) continue ;; esac
-              sips --resampleWidth 780 -s format jpeg -s formatOptions 80 "screenshots/$file" --out image.jpg > /dev/null
-              echo "IMAGE $name $(base64 -i image.jpg | tr -d '\n')"
-            done
+          xcrun simctl ui "${DESTINATION#id=}" appearance dark
+          xcodebuild test-without-building -quiet \
+            -project Examples/DemoBank/DemoBank.xcodeproj -scheme DemoBank -only-testing DemoBankUITests \
+            -destination "$DESTINATION" -derivedDataPath .build/example -resultBundlePath "$RUNNER_TEMP/dark.xcresult"
+          xcrun xcresulttool export attachments --path "$RUNNER_TEMP/dark.xcresult" --output-path dark
+          for folder in screenshots dark; do
+            jq -r '.[].attachments[] | [.exportedFileName, .suggestedHumanReadableName] | @tsv' "$folder/manifest.json" |
+              while IFS=$'\t' read -r file name; do
+                case "$file" in *.png) ;; *) continue ;; esac
+                sips --resampleWidth 780 -s format jpeg -s formatOptions 80 "$folder/$file" --out image.jpg > /dev/null
+                echo "IMAGE $folder-$name $(base64 -i image.jpg | tr -d '\n')"
+              done
+          done
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:

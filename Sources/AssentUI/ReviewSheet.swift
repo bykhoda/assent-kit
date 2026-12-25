@@ -1,0 +1,74 @@
+#if canImport(SwiftUI)
+import AssentKit
+import SwiftUI
+
+/// The review itself. Use it directly to show an approval somewhere other than a sheet.
+public struct ReviewSheet: View {
+    /// A sheet that appears under a moving finger must not be approved by that same tap.
+    static let armingDelay: Duration = .milliseconds(600)
+
+    private let review: Review
+    private let onDecision: (Decision) -> Void
+
+    @State private var isArmed = false
+
+    public init(review: Review, onDecision: @escaping (Decision) -> Void) {
+        self.review = review
+        self.onDecision = onDecision
+    }
+
+    public var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 20) {
+                Text(verbatim: review.title.value)
+                    .font(.title2.bold())
+                    .accessibilityAddTraits(.isHeader)
+                if !review.warnings.isEmpty {
+                    WarningList(warnings: review.warnings)
+                }
+                if !review.fields.isEmpty {
+                    FieldList(fields: review.fields)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(24)
+        }
+        .safeAreaInset(edge: .bottom) {
+            buttons
+        }
+        .presentationDetents([.medium, .large])
+        .task {
+            try? await Task.sleep(for: Self.armingDelay)
+            isArmed = !Task.isCancelled
+        }
+    }
+
+    private var buttons: some View {
+        VStack(spacing: 12) {
+            Button {
+                onDecision(.approve)
+            } label: {
+                approveLabel.frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.borderedProminent)
+            .disabled(!isArmed)
+            .accessibilityIdentifier("assent.approve")
+            Button {
+                onDecision(.decline)
+            } label: {
+                Text("Don’t allow", bundle: .module).frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.bordered)
+            .accessibilityIdentifier("assent.decline")
+        }
+        .controlSize(.large)
+        .padding(.horizontal, 24)
+        .padding(.vertical, 16)
+        .background(.bar)
+    }
+
+    private var approveLabel: Text {
+        review.approveLabel.map { Text(verbatim: $0.value) } ?? Text("Approve", bundle: .module)
+    }
+}
+#endif

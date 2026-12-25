@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    container: ghcr.io/realm/swiftlint:0.65.1
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: SwiftLint
+        run: swiftlint lint --strict --reporter github-actions-logging
+
+  linux:
+    name: Linux (Swift ${{ matrix.swift }})
+    runs-on: ubuntu-latest
+    container: swift:${{ matrix.swift }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        swift: ["6.0", "6.2"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Test
+        run: swift test --parallel
+      - name: Code that skips the person does not compile
+        run: tools/check-compile-failures.sh
+
+  apple:
+    name: Apple (${{ matrix.runner }})
+    if: github.event_name == 'workflow_dispatch' || !github.event.repository.private
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-26, xcode-27]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Versions
+        run: xcodebuild -version && swift --version
+      - name: Test
+        run: swift test --parallel
+      - name: Build for iOS
+        run: xcodebuild build -scheme AssentKit-Package -destination "generic/platform=iOS" -quiet

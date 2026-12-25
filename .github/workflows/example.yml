@@ -1,0 +1,63 @@
+name: Demo bank
+
+on:
+  push:
+    branches: [main]
+    paths: [Examples/**, Sources/**, Package.swift, .github/workflows/example.yml]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: Image to run on
+        default: macos-26
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  example:
+    name: Build and test
+    if: github.event_name == 'workflow_dispatch' || !github.event.repository.private
+    runs-on: ${{ inputs.runner || 'macos-26' }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Choose a simulator
+        run: |
+          udid=$(xcrun simctl list devices available --json | jq -er '
+            [.devices | to_entries | sort_by(.key) | reverse | .[]
+              | select(.key | contains("SimRuntime.iOS")) | .value[]
+              | select(.name | startswith("iPhone"))][0].udid')
+          xcrun simctl boot "$udid"
+          echo "DESTINATION=id=$udid" >> "$GITHUB_ENV"
+      - name: Build
+        run: >
+          xcodebuild build-for-testing -quiet
+          -project Examples/DemoBank/DemoBank.xcodeproj -scheme DemoBank
+          -destination "$DESTINATION" -derivedDataPath .build/example
+      - name: Unit tests
+        run: >
+          xcodebuild test-without-building
+          -project Examples/DemoBank/DemoBank.xcodeproj -scheme DemoBank -only-testing DemoBankTests
+          -destination "$DESTINATION" -derivedDataPath .build/example
+      - name: Interface tests
+        run: >
+          xcodebuild test-without-building
+          -project Examples/DemoBank/DemoBank.xcodeproj -scheme DemoBank -only-testing DemoBankUITests
+          -destination "$DESTINATION" -derivedDataPath .build/example -resultBundlePath "$RUNNER_TEMP/DemoBank.xcresult"
+      - name: Export screenshots
+        if: always()
+        run: xcrun xcresulttool export attachments --path "$RUNNER_TEMP/DemoBank.xcresult" --output-path screenshots
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: screenshots
+          path: screenshots

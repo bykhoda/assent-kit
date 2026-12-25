@@ -118,6 +118,8 @@ Swift 6, iOS 17, macOS 14, visionOS 1. No dependencies. The core also builds on 
 
 `AssentTesting` has a reviewer and an authenticator that answer as you tell them, and `Approval.testing(_:)` for code that spends an approval. It exists only in debug builds: an app that uses it does not compile for release.
 
+If your tests run inside the app, link `AssentTesting` to the app and not to the tests. Otherwise the library is loaded twice and its types stop matching. In release builds the module is empty.
+
 ## Demo
 
 [DemoBank](Examples/DemoBank) is an invented bank with four assistants: fixed phrases, Apple Intelligence, your own server, and a hijacked model that obeys an order hidden in an incoming payment. Open `Examples/DemoBank/DemoBank.xcodeproj` in Xcode 26 and run.

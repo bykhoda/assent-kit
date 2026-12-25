@@ -14,7 +14,6 @@
 		A500000000000000000000CB /* AssentFoundationModels in Frameworks */ = {isa = PBXBuildFile; productRef = A50000000000000000000067 /* AssentFoundationModels */; };
 		A500000000000000000000CC /* AssentAppIntents in Frameworks */ = {isa = PBXBuildFile; productRef = A50000000000000000000068 /* AssentAppIntents */; };
 		A500000000000000000000CD /* AssentChat in Frameworks */ = {isa = PBXBuildFile; productRef = A50000000000000000000069 /* AssentChat */; };
-		A500000000000000000000DC /* AssentKit in Frameworks */ = {isa = PBXBuildFile; productRef = A50000000000000000000078 /* AssentKit */; };
 		A500000000000000000000DD /* AssentTesting in Frameworks */ = {isa = PBXBuildFile; productRef = A50000000000000000000079 /* AssentTesting */; };
 /* End PBXBuildFile section */
 
@@ -72,6 +71,7 @@
 				A500000000000000000000CB /* AssentFoundationModels in Frameworks */,
 				A500000000000000000000CC /* AssentAppIntents in Frameworks */,
 				A500000000000000000000CD /* AssentChat in Frameworks */,
+				A500000000000000000000DD /* AssentTesting in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -79,8 +79,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A500000000000000000000DC /* AssentKit in Frameworks */,
-				A500000000000000000000DD /* AssentTesting in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -150,6 +148,7 @@
 				A50000000000000000000067 /* AssentFoundationModels */,
 				A50000000000000000000068 /* AssentAppIntents */,
 				A50000000000000000000069 /* AssentChat */,
+				A50000000000000000000079 /* AssentTesting */,
 			);
 			productName = DemoBank;
 			productReference = A50000000000000000000012 /* DemoBank.app */;
@@ -173,8 +172,6 @@
 			);
 			name = DemoBankTests;
 			packageProductDependencies = (
-				A50000000000000000000078 /* AssentKit */,
-				A50000000000000000000079 /* AssentTesting */,
 			);
 			productName = DemoBankTests;
 			productReference = A50000000000000000000013 /* DemoBankTests.xctest */;
@@ -486,10 +483,6 @@
 		A50000000000000000000069 /* AssentChat */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = AssentChat;
-		};
-		A50000000000000000000078 /* AssentKit */ = {
-			isa = XCSwiftPackageProductDependency;
-			productName = AssentKit;
 		};
 		A50000000000000000000079 /* AssentTesting */ = {
 			isa = XCSwiftPackageProductDependency;

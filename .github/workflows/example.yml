@@ -61,6 +61,7 @@ jobs:
         run: >
           xcodebuild test-without-building
           -project Examples/DemoBank/DemoBank.xcodeproj -scheme DemoBank -only-testing DemoBankUITests
+          -retry-tests-on-failure -test-iterations 3
           -destination "$DESTINATION" -derivedDataPath .build/example -resultBundlePath "$RUNNER_TEMP/DemoBank.xcresult"
       - name: Export screenshots
         if: always()

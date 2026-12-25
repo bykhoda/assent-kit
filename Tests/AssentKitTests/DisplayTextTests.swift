@@ -43,7 +43,7 @@ struct DisplayTextTests {
     func long() {
         let limit = DisplayText.characterLimit
 
-        #expect(DisplayText(String(repeating: "a", count: limit)).value.count == limit)
+        #expect(DisplayText(String(repeating: "a", count: limit)).value == String(repeating: "a", count: limit))
         #expect(DisplayText(String(repeating: "a", count: limit + 1)).value == String(repeating: "a", count: limit - 1) + "…")
     }
 
@@ -53,6 +53,14 @@ struct DisplayTextTests {
 
         #expect(text.value.unicodeScalars.count == 10)
         #expect(text.hadHiddenCharacters)
+    }
+
+    @Test("Marks after a space neither merge words nor count as stacked")
+    func marksAfterSpace() {
+        let text = "a\u{301}\u{301}\u{301}\u{301} \u{301} b"
+
+        #expect(DisplayText(text).value.unicodeScalars.elementsEqual(text.unicodeScalars))
+        #expect(!DisplayText(text).hadHiddenCharacters)
     }
 
     @Test("Text of any size is handled in bounded time")

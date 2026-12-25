@@ -25,7 +25,6 @@ public actor FileJournal: Journal {
         let file = try FileHandle(forUpdating: url)
         defer { try? file.close() }
         let needsNewline = try endsInsideLine(file)
-        try file.seekToEnd()
         try file.write(contentsOf: needsNewline ? [Self.newline] + line : line)
         try file.synchronize()
     }
@@ -51,6 +50,7 @@ public actor FileJournal: Journal {
         #endif
     }
 
+    /// Leaves the file at its end, ready for the next line.
     private func endsInsideLine(_ file: FileHandle) throws -> Bool {
         let end = try file.seekToEnd()
         guard end > 0 else {

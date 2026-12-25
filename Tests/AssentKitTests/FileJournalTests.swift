@@ -51,6 +51,8 @@ struct FileJournalTests {
         #expect(try await journal.entries() == entries)
         let text = try String(contentsOf: url, encoding: .utf8)
         #expect(text.split(separator: "\n", omittingEmptySubsequences: false).count == entries.count + 1)
+        #expect(text.hasPrefix(#"{"action":"transfer","date":1700000000250,"event":"#))
+        #expect(text.contains("a/b"))
     }
 
     @Test("Loses only the line a crash cut short")

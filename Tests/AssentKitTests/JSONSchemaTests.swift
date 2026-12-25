@@ -23,4 +23,14 @@ struct JSONSchemaTests {
 
         #expect(try encoder.encode(schema) == Data(json.utf8))
     }
+
+    @Test("Keeps the first of two properties with one name")
+    func duplicate() throws {
+        let schema = JSONSchema.object([.init("a", .integer()), .init("a", .boolean(), isRequired: false)])
+        let single = JSONSchema.object([.init("a", .integer())])
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = .sortedKeys
+
+        #expect(try encoder.encode(schema) == encoder.encode(single))
+    }
 }

@@ -64,6 +64,7 @@ jobs:
       - name: Test
         run: swift test --parallel
       - name: Code in the README compiles
+        if: matrix.runner == 'macos-26'
         run: tools/check-documentation.sh
       - name: Documentation has no broken links
         if: matrix.runner == 'macos-26'

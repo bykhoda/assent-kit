@@ -90,6 +90,21 @@ struct AssentGateAdmissionTests {
         #expect(await bench.reasonForStopping() == reason)
     }
 
+    @Test("A person who takes their time is not cut off early")
+    func slowAnswer() async {
+        let bench = Bench(
+            reviewer: ReviewerSpy { _ in
+                for _ in 0..<1_000 where !Task.isCancelled {
+                    await Task.yield()
+                }
+                return .approve
+            },
+            clock: ManualClock()
+        )
+
+        #expect(await bench.reasonForStopping() == nil)
+    }
+
     @Test("A review nobody answers is withdrawn")
     func unanswered() async {
         let clock = ManualClock()

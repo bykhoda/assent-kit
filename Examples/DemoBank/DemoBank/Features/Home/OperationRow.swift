@@ -17,7 +17,7 @@ struct OperationRow: View {
             Spacer(minLength: 16)
             Text(verbatim: operation.change.text)
                 .monospacedDigit()
-                .foregroundStyle(operation.change > Money(0) ? AnyShapeStyle(.green) : AnyShapeStyle(.primary))
+                .foregroundStyle(operation.change > .zero ? AnyShapeStyle(.green) : AnyShapeStyle(.primary))
         }
         .accessibilityElement(children: .combine)
     }

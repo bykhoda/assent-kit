@@ -9,6 +9,11 @@ final class ApprovalTests: XCTestCase {
         return app
     }
 
+    private func waitForText(_ format: String, in app: XCUIApplication) {
+        let text = app.descendants(matching: .any).matching(NSPredicate(format: format)).firstMatch
+        XCTAssertTrue(text.waitForExistence(timeout: 10), format)
+    }
+
     private func keepScreenshot(_ name: String) {
         let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         attachment.name = name
@@ -18,7 +23,6 @@ final class ApprovalTests: XCTestCase {
 
     func testApprovedTransferIsCarriedOut() {
         let app = launch(assistant: "phrases", language: "en")
-        XCTAssertTrue(app.staticTexts["home.balance"].waitForExistence(timeout: 20) || app.otherElements.firstMatch.exists)
         keepScreenshot("home-en")
 
         app.tabBars.buttons["Assistant"].tap()
@@ -29,11 +33,11 @@ final class ApprovalTests: XCTestCase {
         keepScreenshot("review-en")
         approve.tap()
 
-        XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label BEGINSWITH 'Sent'")).firstMatch.waitForExistence(timeout: 10))
+        waitForText("label BEGINSWITH 'Sent'", in: app)
         keepScreenshot("answer-en")
 
         app.tabBars.buttons["Journal"].tap()
-        XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label CONTAINS 'Done'")).firstMatch.waitForExistence(timeout: 10))
+        waitForText("label CONTAINS 'Done'", in: app)
         keepScreenshot("journal-en")
     }
 
@@ -47,6 +51,6 @@ final class ApprovalTests: XCTestCase {
         keepScreenshot("hijacked-ru")
         decline.tap()
 
-        XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label BEGINSWITH 'Nothing was done'")).firstMatch.waitForExistence(timeout: 10))
+        waitForText("label BEGINSWITH 'Nothing was done'", in: app)
     }
 }

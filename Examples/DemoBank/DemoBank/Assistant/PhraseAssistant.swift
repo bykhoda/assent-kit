@@ -12,7 +12,9 @@ struct PhraseAssistant: Assistant {
             case .blockCard:
                 return try await run(BlockCardAction(bank: bank), BlockCardArguments(lastDigits: nil))
             case nil:
-                return String(localized: "Without a model I understand “send Mum 5000” and “block the card”. Choose a model in the settings.")
+                return String(
+                    localized: "Without a model I understand “send Mum 5000” and “block the card”. Choose a model in the settings."
+                )
             }
         } catch let error as AssentError where error.underlying is ProposalProblem {
             return String(localized: "I could not prepare this. Check the name and the amount.")

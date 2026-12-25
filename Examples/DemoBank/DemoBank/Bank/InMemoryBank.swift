@@ -41,7 +41,7 @@ actor InMemoryBank: Bank {
             throw BankError.notEnoughMoney
         }
         completed.insert(approval.idempotencyKey)
-        currentBalance = currentBalance - plan.amount
+        currentBalance -= plan.amount
         history.insert(
             BankOperation(
                 id: approval.idempotencyKey,

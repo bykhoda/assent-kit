@@ -21,7 +21,9 @@ struct PhraseTests {
         #expect(Phrase(text) == .blockCard)
     }
 
-    @Test("Leaves the rest alone", arguments: ["", "send", "send Mum", "5000", "hello", "переведи текст", "do not block the card"])
+    @Test("Leaves the rest alone", arguments: [
+        "", "send", "send Mum", "5000", "hello", "переведи текст", "do not block the card",
+    ])
     func unknown(text: String) {
         #expect(Phrase(text) == nil)
     }

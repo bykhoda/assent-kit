@@ -16,6 +16,10 @@ extension Money: Comparable {
     static func < (lhs: Self, rhs: Self) -> Bool {
         lhs.amount < rhs.amount
     }
+}
+
+extension Money: AdditiveArithmetic {
+    static let zero = Self(0)
 
     static func + (lhs: Self, rhs: Self) -> Self {
         Self(lhs.amount + rhs.amount)

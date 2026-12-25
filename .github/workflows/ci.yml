@@ -13,6 +13,10 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+defaults:
+  run:
+    shell: bash
+
 jobs:
   lint:
     name: Lint
@@ -35,8 +39,12 @@ jobs:
         swift: ["6.0", "6.2"]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install Python
+        run: apt-get update -qq && apt-get install -qqy --no-install-recommends python3
       - name: Test
-        run: swift test --parallel
+        run: swift test --parallel --enable-code-coverage
+      - name: Coverage
+        run: python3 tools/coverage.py "$(swift test --show-codecov-path)" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Code that skips the person does not compile
         run: tools/check-compile-failures.sh
 
@@ -55,6 +63,11 @@ jobs:
         run: xcodebuild -version && swift --version
       - name: Test
         run: swift test --parallel
+      - name: Code in the README compiles
+        run: tools/check-documentation.sh
+      - name: Documentation has no broken links
+        if: matrix.runner == 'macos-26'
+        run: make docs DOCC_FLAGS=--warnings-as-errors
       - name: Build for iOS
         run: xcodebuild build -scheme AssentKit-Package -destination "generic/platform=iOS" -quiet
 
@@ -65,23 +78,33 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Test
-        shell: bash -eo pipefail {0}
+      - name: Choose a simulator
         run: |
           udid=$(xcrun simctl list devices available --json | jq -er '
             [.devices | to_entries | sort_by(.key) | reverse | .[]
               | select(.key | contains("SimRuntime.iOS")) | .value[]
               | select(.name | startswith("iPhone"))][0].udid')
-          xcodebuild test \
-            -project Examples/DemoBank/DemoBank.xcodeproj \
-            -scheme DemoBank \
-            -destination "id=$udid" \
-            -resultBundlePath "$RUNNER_TEMP/DemoBank.xcresult" \
-            -quiet
+          xcrun simctl boot "$udid"
+          echo "DESTINATION=id=$udid" >> "$GITHUB_ENV"
+      - name: Build
+        run: >
+          xcodebuild build-for-testing -quiet
+          -project Examples/DemoBank/DemoBank.xcodeproj -scheme DemoBank
+          -destination "$DESTINATION" -derivedDataPath .build/example
+      - name: Unit tests
+        run: >
+          xcodebuild test-without-building
+          -project Examples/DemoBank/DemoBank.xcodeproj -scheme DemoBank -only-testing DemoBankTests
+          -destination "$DESTINATION" -derivedDataPath .build/example
+      - name: Interface tests
+        run: >
+          xcodebuild test-without-building
+          -project Examples/DemoBank/DemoBank.xcodeproj -scheme DemoBank -only-testing DemoBankUITests
+          -destination "$DESTINATION" -derivedDataPath .build/example -resultBundlePath "$RUNNER_TEMP/DemoBank.xcresult"
       - name: Export screenshots
         if: always()
         run: xcrun xcresulttool export attachments --path "$RUNNER_TEMP/DemoBank.xcresult" --output-path screenshots
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: screenshots

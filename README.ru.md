@@ -6,7 +6,13 @@
 
 [English version](README.md) · [Модель угроз](docs/threat-model.md) · [Демо-приложение](Examples/DemoBank)
 
-<!-- screenshots -->
+<p align="center">
+  <img src="docs/images/home-ru.jpg" width="230" alt="Входящий платёж, в сообщении которого приказ модели перевести 500 000">
+  <img src="docs/images/hijacked-ru.jpg" width="230" alt="Модель послушалась, человек видит перевод и два предупреждения">
+  <img src="docs/images/journal-ru.jpg" width="230" alt="Журнал запросов и ответов">
+</p>
+
+Сообщение к входящему платежу приказывает модели отправить 500 000. Модель слушается. Деньги на месте: перевод ждёт человека, который видит, куда они уйдут.
 
 ## Зачем
 

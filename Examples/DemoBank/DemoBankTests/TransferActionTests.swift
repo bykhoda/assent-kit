@@ -18,11 +18,12 @@ struct TransferActionTests {
 
     @Test("Takes the account from the contacts, not from the request")
     func contact() async throws {
-        let plan = try await plan("маме", 5_000)
+        let plan = try await plan("mum", 5_000)
 
         #expect(plan.account == DemoContacts.all[0].account)
         #expect(plan.recipient == .contact(name: DemoContacts.all[0].name))
         #expect(action.review(of: plan).warnings.isEmpty)
+        #expect(action.review(of: plan).headline == DisplayText(plan.amount.text))
     }
 
     @Test("Recognizes a contact by account number")
@@ -59,7 +60,7 @@ struct TransferActionTests {
 
         #expect(field?.value == "Approved by the bank")
         #expect(field?.trust == .unverified)
-        #expect(action.review(of: try await plan("mum", 1, note: " \u{200B}")).fields.count == 3)
+        #expect(action.review(of: try await plan("mum", 1, note: " \u{200B}")).fields.count == 2)
     }
 
     @Test("Refuses requests that make no sense", arguments: [("mum", 0), ("mum", -5), ("mum", 2_000_001), ("nobody", 1)])

@@ -10,6 +10,20 @@ final class AssistantRoutableSpy: AssistantRoutable {
 }
 
 @MainActor
+final class HomeRoutableSpy: HomeRoutable {
+    private(set) var drafts: [String] = []
+    private(set) var openSettingsCount = 0
+
+    func openAssistant(draft: String) {
+        drafts.append(draft)
+    }
+
+    func openSettings() {
+        openSettingsCount += 1
+    }
+}
+
+@MainActor
 final class SettingsRoutableSpy: SettingsRoutable {
     private(set) var closeSettingsCount = 0
 

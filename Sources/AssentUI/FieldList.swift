@@ -6,35 +6,16 @@ struct FieldList: View {
     let fields: [ReviewField]
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            ForEach(Array(fields.enumerated()), id: \.offset) { _, field in
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(verbatim: field.label.value)
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                    value(of: field)
+        if !fields.isEmpty {
+            VStack(spacing: 0) {
+                ForEach(Array(fields.enumerated()), id: \.offset) { index, field in
+                    if index > 0 {
+                        Divider().padding(.leading, 18)
+                    }
+                    FieldRow(field: field)
                 }
-                .accessibilityElement(children: .combine)
             }
-        }
-    }
-
-    @ViewBuilder
-    private func value(of field: ReviewField) -> some View {
-        switch field.trust {
-        case .verified:
-            Text(verbatim: field.value.value)
-                .font(.body.weight(.medium))
-        case .unverified:
-            Text(verbatim: "“\(field.value.value)”")
-                .italic()
-            Label {
-                Text("Not checked by the app", bundle: .module)
-            } icon: {
-                Image(systemName: "quote.bubble")
-            }
-            .font(.caption)
-            .foregroundStyle(.secondary)
+            .background(Color.reviewCard, in: .rect(cornerRadius: 24))
         }
     }
 }

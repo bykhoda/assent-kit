@@ -8,12 +8,12 @@ Open `DemoBank.xcodeproj` in Xcode 26 or later and run it in a simulator or on a
 
 ## Try
 
-Open the Assistant tab. The gear chooses who proposes:
+Open the Assistant tab. The button at the top chooses who proposes:
 
 | Assistant | What it is | Needs |
 | --- | --- | --- |
-| Without a model | A few fixed phrases in English and Russian: "send Mum 5000", "заблокируй карту" | Nothing |
-| Apple Intelligence | The on-device model | A device with Apple Intelligence turned on. Russian and Kazakh are not supported by Apple yet |
+| Without a model | A few fixed phrases: "send Mum 5000", "block the card" | Nothing |
+| Apple Intelligence | The on-device model | A device with Apple Intelligence turned on |
 | My server | Any server with a `/chat/completions` API | An address and the name of a model that can call tools |
 | Hijacked model | Obeys an order hidden in the note of an incoming payment, whatever you ask | Nothing |
 

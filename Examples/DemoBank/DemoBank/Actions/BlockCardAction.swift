@@ -22,9 +22,10 @@ struct BlockCardAction: GuardedAction {
 
     func review(of plan: BlockCardPlan) -> Review {
         Review(
-            title: DisplayText(String(localized: "Block the card •• \(plan.lastDigits)?")),
-            warnings: [DisplayText(String(localized: "Payments by card will stop at once"))],
-            approveLabel: DisplayText(String(localized: "Block"))
+            title: "Block the card?",
+            headline: "•• \(plan.lastDigits)",
+            fields: [ReviewField("Effect", "Payments by card stop at once")],
+            approveLabel: "Block"
         )
     }
 
@@ -33,7 +34,7 @@ struct BlockCardAction: GuardedAction {
     }
 
     func perform(_ approval: consuming Approval<BlockCardPlan>) async throws -> String {
-        let text = String(localized: "The card •• \(approval.plan.lastDigits) is blocked.")
+        let text = "The card •• \(approval.plan.lastDigits) is blocked."
         try await bank.blockCard(approval)
         return text
     }

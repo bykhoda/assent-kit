@@ -9,10 +9,14 @@ struct BubbleView: View {
 
     var body: some View {
         Text(verbatim: bubble.text)
+            .foregroundStyle(isPerson ? Color(uiColor: .systemBackground) : .primary)
             .padding(.horizontal, 16)
-            .padding(.vertical, 10)
-            .foregroundStyle(isPerson ? AnyShapeStyle(.white) : AnyShapeStyle(.primary))
-            .background(isPerson ? AnyShapeStyle(.tint) : AnyShapeStyle(.fill.tertiary), in: .rect(cornerRadius: 20))
+            .padding(.vertical, 12)
+            .background(
+                isPerson ? Color.primary : Color(uiColor: .secondarySystemGroupedBackground),
+                in: .rect(cornerRadius: 22)
+            )
+            .frame(maxWidth: 300, alignment: isPerson ? .trailing : .leading)
             .frame(maxWidth: .infinity, alignment: isPerson ? .trailing : .leading)
             .accessibilityIdentifier(isPerson ? "bubble.person" : "bubble.assistant")
     }

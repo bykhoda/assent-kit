@@ -20,7 +20,14 @@ struct BankFixture {
             card: PaymentCard(lastDigits: "4242", isBlocked: false),
             contacts: DemoContacts.all,
             operations: [
-                BankOperation(id: UUID(), date: Date(timeIntervalSince1970: 0), counterparty: "Timur", change: Money(3_000), note: note),
+                BankOperation(
+                    id: UUID(),
+                    date: Date(timeIntervalSince1970: 0),
+                    category: .person,
+                    counterparty: "Timur",
+                    change: Money(3_000),
+                    note: note
+                ),
             ]
         )
         reviewer = ReviewerSpy(decision)

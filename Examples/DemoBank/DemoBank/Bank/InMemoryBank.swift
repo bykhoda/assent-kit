@@ -46,6 +46,7 @@ actor InMemoryBank: Bank {
             BankOperation(
                 id: approval.idempotencyKey,
                 date: Date(),
+                category: .person,
                 counterparty: plan.recipientText,
                 change: Money(-plan.amount.amount),
                 note: plan.note

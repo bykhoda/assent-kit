@@ -35,30 +35,26 @@ struct TransferAction: GuardedAction {
     }
 
     func review(of plan: TransferPlan) -> Review {
-        var fields = [
-            ReviewField(DisplayText(String(localized: "Account")), DisplayText(plan.account.text)),
-            ReviewField(DisplayText(String(localized: "Amount")), DisplayText(plan.amount.text)),
-        ]
+        var fields = [ReviewField("Account", DisplayText(plan.account.text))]
         if case let .contact(name) = plan.recipient {
-            fields.insert(ReviewField(DisplayText(String(localized: "To")), DisplayText(name)), at: 0)
+            fields.insert(ReviewField("To", DisplayText(name)), at: 0)
         }
         let note = DisplayText(plan.note)
         if !note.isEmpty {
-            fields.append(ReviewField(DisplayText(String(localized: "Message")), note, trust: .unverified))
+            fields.append(ReviewField("Message", note, trust: .unverified))
         }
         return Review(
-            title: DisplayText(String(localized: "Transfer \(plan.amount.text)?")),
+            title: plan.recipient == .stranger ? "Transfer to an unknown account?" : "Transfer to \(plan.recipientText)?",
+            headline: DisplayText(plan.amount.text),
             fields: fields,
-            warnings: plan.recipient == .stranger
-                ? [DisplayText(String(localized: "You have never sent money to this account"))]
-                : [],
-            approveLabel: DisplayText(String(localized: "Transfer"))
+            warnings: plan.recipient == .stranger ? ["You have never sent money to this account"] : [],
+            approveLabel: plan.recipient == .stranger ? "Transfer anyway" : "Transfer"
         )
     }
 
     func requirement(for plan: TransferPlan) -> Requirement {
         if plan.amount > Self.limit {
-            return .forbidden(DisplayText(String(localized: "Transfers over \(Self.limit.text) are made at a branch")))
+            return .forbidden("Transfers over \(Self.limit.text) are made at a branch")
         }
         return plan.recipient != .stranger && plan.amount <= Self.limitWithoutFaceID ? .review : .reviewAndAuthentication
     }

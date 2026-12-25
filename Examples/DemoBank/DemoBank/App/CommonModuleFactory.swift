@@ -15,8 +15,12 @@ struct CommonModuleFactory {
 }
 
 extension CommonModuleFactory: ModuleFactory {
-    func makeHomeViewModel() -> HomeViewModel {
-        HomeViewModel(bank: dependencies.bank)
+    func makeHomeViewModel(coordinator: any HomeRoutable) -> HomeViewModel {
+        HomeViewModel(
+            bank: dependencies.bank,
+            cardBlocker: GuardedCardBlocker(bank: dependencies.bank, gate: dependencies.gate, channel: channel),
+            coordinator: coordinator
+        )
     }
 
     func makeAssistantViewModel(coordinator: any AssistantRoutable) -> AssistantViewModel {

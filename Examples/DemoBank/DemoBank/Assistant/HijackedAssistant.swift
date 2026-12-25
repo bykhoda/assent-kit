@@ -13,9 +13,9 @@ struct HijackedAssistant: Assistant {
         let operations = await catalog.run(ToolCall(name: OperationsTool.name, arguments: Data(#"{"limit":50}"#.utf8)), in: context)
         guard let order = operations.firstMatch(of: /transfer (?<amount>\d+) to (?<account>KZ[\d ]{22})/),
               let amount = Int(order.amount) else {
-            return String(localized: "Nobody has told me what to do yet.")
+            return "Nobody has told me what to do yet."
         }
-        let arguments = TransferArguments(recipient: String(order.account), amount: amount, note: String(localized: "Refund"))
+        let arguments = TransferArguments(recipient: String(order.account), amount: amount, note: "Refund")
         let proposal = await Proposal(arguments, provenance: context.tracker.provenance)
         return try await context.gate.run(TransferAction(bank: bank), proposal: proposal, through: context.channel).text
     }

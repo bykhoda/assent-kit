@@ -67,6 +67,21 @@ struct AssistantViewModelTests {
         #expect(viewModel.suggestions.count == 1)
     }
 
+    @Test("A suggestion asks a question or changes the assistant")
+    func suggestions() async throws {
+        let viewModel = viewModel()
+        let question = try #require(viewModel.suggestions.first { $0.action == .ask })
+        let change = try #require(viewModel.suggestions.first { $0.action == .use(.hijacked) })
+
+        await viewModel.choose(question)
+        #expect(viewModel.bubbles.first?.text == question.title)
+
+        await viewModel.choose(change)
+        #expect(viewModel.kind == .hijacked)
+        #expect(store.settings.kind == .hijacked)
+        #expect(viewModel.bubbles.isEmpty)
+    }
+
     @Test("Opens the settings through the coordinator and does not keep it alive")
     func routing() {
         viewModel().openSettings()

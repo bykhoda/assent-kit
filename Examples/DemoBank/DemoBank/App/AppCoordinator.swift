@@ -12,29 +12,33 @@ final class AppCoordinator {
     var tab = Tab.home
     var settings: SettingsViewModel?
 
-    let home: HomeViewModel
-    let journal: JournalViewModel
-    private(set) var assistant: AssistantViewModel?
+    @ObservationIgnored private(set) lazy var home = factory.makeHomeViewModel(coordinator: self)
+    @ObservationIgnored private(set) lazy var assistant = factory.makeAssistantViewModel(coordinator: self)
+    @ObservationIgnored private(set) lazy var journal = factory.makeJournalViewModel()
 
     @ObservationIgnored private let factory: any ModuleFactory
 
     init(factory: any ModuleFactory) {
         self.factory = factory
-        home = factory.makeHomeViewModel()
-        journal = factory.makeJournalViewModel()
-        assistant = factory.makeAssistantViewModel(coordinator: self)
     }
-}
 
-extension AppCoordinator: AssistantRoutable {
     func openSettings() {
         settings = factory.makeSettingsViewModel(coordinator: self)
     }
 }
 
+extension AppCoordinator: HomeRoutable {
+    func openAssistant(draft: String) {
+        assistant.draft = draft
+        tab = .assistant
+    }
+}
+
+extension AppCoordinator: AssistantRoutable {}
+
 extension AppCoordinator: SettingsRoutable {
     func closeSettings() {
         settings = nil
-        assistant?.startOver()
+        assistant.startOver()
     }
 }

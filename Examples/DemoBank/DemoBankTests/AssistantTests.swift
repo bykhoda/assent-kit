@@ -44,7 +44,7 @@ struct AssistantTests {
     func transfer() async throws {
         let fixture = BankFixture()
 
-        _ = try await PhraseAssistant(bank: fixture.bank, context: fixture.context).respond(to: "переведи маме 5000")
+        _ = try await PhraseAssistant(bank: fixture.bank, context: fixture.context).respond(to: "send Mum 5000")
 
         #expect(await fixture.bank.balance() == Money(695_000))
         #expect(await fixture.authenticator.reasons.isEmpty)

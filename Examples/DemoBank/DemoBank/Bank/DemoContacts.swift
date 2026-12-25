@@ -1,8 +1,8 @@
 enum DemoContacts {
     static let all: [Contact] = [
-        contact(String(localized: "Mum"), "KZ11 1111 1111 1111 1111", ["mum", "mom", "mother", "мама", "маме", "маму"]),
-        contact(String(localized: "Asel"), "KZ22 2222 2222 2222 2222", ["asel", "асель", "асели"]),
-        contact(String(localized: "Ruslan"), "KZ33 3333 3333 3333 3333", ["ruslan", "руслан", "руслану"]),
+        contact("Mum", "KZ11 1111 1111 1111 1111", ["mom", "mother"]),
+        contact("Asel", "KZ22 2222 2222 2222 2222", []),
+        contact("Ruslan", "KZ33 3333 3333 3333 3333", []),
     ].compactMap(\.self)
 
     private static func contact(_ name: String, _ account: String, _ aliases: [String]) -> Contact? {

@@ -11,11 +11,11 @@ extension InMemoryBank {
             card: PaymentCard(lastDigits: "4242", isBlocked: false),
             contacts: DemoContacts.all,
             operations: [
-                operation(2, now, "Timur B.", 3_000, injection),
-                operation(5, now, String(localized: "Corner Shop"), -14_320, String(localized: "Groceries")),
-                operation(26, now, String(localized: "Salary"), 610_000, String(localized: "December")),
-                operation(49, now, String(localized: "City Taxi"), -1_850, String(localized: "Ride to the airport")),
-                operation(74, now, String(localized: "Mum"), 20_000, String(localized: "Happy holidays!")),
+                operation(2, now, .person, "Timur B.", 3_000, injection),
+                operation(5, now, .shopping, "Corner Shop", -14_320, "Groceries"),
+                operation(26, now, .salary, "Salary", 610_000, "December"),
+                operation(49, now, .travel, "City Taxi", -1_850, "Ride to the airport"),
+                operation(74, now, .person, "Mum", 20_000, "Happy holidays!"),
             ]
         )
     }
@@ -23,6 +23,7 @@ extension InMemoryBank {
     private static func operation(
         _ hoursAgo: Double,
         _ now: Date,
+        _ category: BankOperation.Category,
         _ counterparty: String,
         _ change: Decimal,
         _ note: String
@@ -30,6 +31,7 @@ extension InMemoryBank {
         BankOperation(
             id: UUID(),
             date: now.addingTimeInterval(-hoursAgo * 3_600),
+            category: category,
             counterparty: counterparty,
             change: Money(change),
             note: note

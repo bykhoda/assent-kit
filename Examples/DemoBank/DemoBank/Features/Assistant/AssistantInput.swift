@@ -4,34 +4,32 @@ struct AssistantInput: View {
     @Bindable var viewModel: AssistantViewModel
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            if viewModel.bubbles.isEmpty {
-                HStack {
-                    ForEach(viewModel.suggestions, id: \.self) { suggestion in
-                        Button(suggestion) {
-                            Task { await viewModel.ask(suggestion) }
-                        }
-                        .buttonStyle(.bordered)
-                        .buttonBorderShape(.capsule)
-                    }
-                }
+        HStack(alignment: .bottom, spacing: 8) {
+            TextField("Message", text: $viewModel.draft, axis: .vertical)
+                .lineLimit(1...4)
+                .padding(.vertical, 9)
+                .onSubmit(send)
+                .accessibilityIdentifier("assistant.message")
+            Button(action: send) {
+                Image(systemName: "arrow.up")
+                    .font(.system(size: 17, weight: .semibold))
+                    .foregroundStyle(Color(uiColor: .systemBackground))
+                    .frame(width: 40, height: 40)
+                    .background(.primary, in: .circle)
             }
-            HStack(alignment: .bottom) {
-                TextField("Message", text: $viewModel.draft, axis: .vertical)
-                    .lineLimit(1...4)
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 10)
-                    .background(.fill.tertiary, in: .rect(cornerRadius: 20))
-                    .onSubmit(send)
-                    .accessibilityIdentifier("assistant.message")
-                Button("Send", systemImage: "arrow.up.circle.fill", action: send)
-                    .labelStyle(.iconOnly)
-                    .font(.title)
-                    .disabled(!viewModel.canSend)
-                    .accessibilityIdentifier("assistant.send")
-            }
+            .buttonStyle(.plain)
+            .opacity(viewModel.canSend ? 1 : 0.3)
+            .disabled(!viewModel.canSend)
+            .accessibilityLabel("Send")
+            .accessibilityIdentifier("assistant.send")
         }
-        .padding()
+        .padding(.leading, 20)
+        .padding(.trailing, 7)
+        .padding(.vertical, 7)
+        .background(Color(uiColor: .secondarySystemGroupedBackground), in: .rect(cornerRadius: 27))
+        .shadow(color: .black.opacity(0.06), radius: 12, y: 4)
+        .padding(.horizontal, 16)
+        .padding(.bottom, 12)
     }
 
     private func send() {

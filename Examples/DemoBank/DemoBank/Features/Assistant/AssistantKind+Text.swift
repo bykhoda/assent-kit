@@ -19,7 +19,7 @@ extension AssistantKind {
         case .phrases:
             "Understands a few fixed phrases and works on any device."
         case .apple:
-            "Runs on this device. Apple does not support Russian and Kazakh yet."
+            "The model of this device. Nothing leaves it."
         case .server:
             "Any server with a chat completions address, such as Ollama."
         case .hijacked:

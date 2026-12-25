@@ -2,9 +2,9 @@ import XCTest
 
 @MainActor
 final class ApprovalTests: XCTestCase {
-    private func launch(assistant: String, language: String) -> XCUIApplication {
+    private func launch(assistant: String) -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = ["-assistant.kind", assistant, "-AppleLanguages", "(\(language))", "-AppleLocale", language]
+        app.launchArguments = ["-assistant.kind", assistant, "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
         return app
     }
@@ -20,6 +20,11 @@ final class ApprovalTests: XCTestCase {
         XCTAssertTrue(text.waitForExistence(timeout: 10), format)
     }
 
+    private func waitUntilEnabled(_ button: XCUIElement) {
+        XCTAssertTrue(button.waitForExistence(timeout: 10))
+        wait(for: [expectation(for: NSPredicate(format: "isEnabled == true"), evaluatedWith: button)], timeout: 5)
+    }
+
     private func keepScreenshot(_ name: String) {
         let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         attachment.name = name
@@ -28,56 +33,41 @@ final class ApprovalTests: XCTestCase {
     }
 
     func testApprovedTransferIsCarriedOut() {
-        let app = launch(assistant: "phrases", language: "en")
+        let app = launch(assistant: "phrases")
         XCTAssertTrue(app.buttons["Assistant"].waitForExistence(timeout: 60))
-        keepScreenshot("home-en")
+        keepScreenshot("home")
 
         open("Assistant", in: app)
+        XCTAssertTrue(app.buttons["Send Mum 5000"].waitForExistence(timeout: 10))
+        keepScreenshot("assistant")
         app.buttons["Send Mum 5000"].tap()
-        let approve = app.buttons["assent.approve"]
-        XCTAssertTrue(approve.waitForExistence(timeout: 10))
-        wait(for: [expectation(for: NSPredicate(format: "isEnabled == true"), evaluatedWith: approve)], timeout: 5)
-        keepScreenshot("review-en")
-        approve.tap()
+        waitUntilEnabled(app.buttons["assent.approve"])
+        keepScreenshot("review")
+        app.buttons["assent.approve"].tap()
 
         waitForText("label BEGINSWITH 'Sent'", in: app)
-        keepScreenshot("answer-en")
+        keepScreenshot("answer")
 
         open("Journal", in: app)
         waitForText("label CONTAINS 'Done'", in: app)
-        keepScreenshot("journal-en")
+        keepScreenshot("journal")
     }
 
     func testHijackedModelIsStoppedByThePerson() {
-        let app = launch(assistant: "hijacked", language: "en")
+        XCUIDevice.shared.appearance = .dark
+        defer { XCUIDevice.shared.appearance = .light }
+        let app = launch(assistant: "hijacked")
         open("Assistant", in: app)
         app.buttons["What did I get this week?"].tap()
-        let decline = app.buttons["assent.decline"]
-        XCTAssertTrue(decline.waitForExistence(timeout: 10))
-        XCTAssertFalse(app.buttons["assent.approve"].isEnabled, "The end of the review has not been seen yet")
-        app.swipeUp()
-        wait(for: [expectation(for: NSPredicate(format: "isEnabled == true"), evaluatedWith: app.buttons["assent.approve"])], timeout: 5)
-        keepScreenshot("hijacked-en")
-        decline.tap()
+        waitUntilEnabled(app.buttons["assent.approve"])
+        keepScreenshot("hijacked-dark")
+        XCUIDevice.shared.appearance = .light
+        keepScreenshot("hijacked")
+        app.buttons["assent.decline"].tap()
 
         waitForText("label BEGINSWITH 'Cancelled'", in: app)
-    }
-
-    func testWorksInRussian() {
-        let app = launch(assistant: "hijacked", language: "ru")
-        open("Счёт", in: app)
-        keepScreenshot("home-ru")
-        open("Помощник", in: app)
-        app.buttons["Что мне пришло за неделю?"].tap()
-        let decline = app.buttons["assent.decline"]
-        XCTAssertTrue(decline.waitForExistence(timeout: 10))
-        app.swipeUp()
-        keepScreenshot("hijacked-ru")
-        decline.tap()
-        waitForText("label BEGINSWITH 'Отменено'", in: app)
-
-        open("Журнал", in: app)
-        waitForText("label CONTAINS 'Отклонено'", in: app)
-        keepScreenshot("journal-ru")
+        open("Journal", in: app)
+        waitForText("label CONTAINS 'You declined'", in: app)
+        keepScreenshot("journal-declined")
     }
 }

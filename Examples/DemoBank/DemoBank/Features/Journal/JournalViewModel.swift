@@ -4,7 +4,7 @@ import Observation
 @MainActor
 @Observable
 final class JournalViewModel {
-    private(set) var entries: [JournalEntry] = []
+    private(set) var records: [JournalRecord] = []
     private(set) var hasFailed = false
 
     private let journal: FileJournal
@@ -15,7 +15,7 @@ final class JournalViewModel {
 
     func load() async {
         do {
-            entries = try await journal.entries().reversed()
+            records = JournalRecord.records(from: try await journal.entries())
             hasFailed = false
         } catch {
             hasFailed = true

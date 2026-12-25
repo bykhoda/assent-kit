@@ -24,13 +24,8 @@ final class AssistantViewModel {
         assistant = factory.makeAssistant(settings.settings)
     }
 
-    var suggestions: [String] {
-        switch kind {
-        case .hijacked:
-            [String(localized: "What did I get this week?")]
-        case .phrases, .apple, .server:
-            [String(localized: "Send Mum 5000"), String(localized: "Block the card")]
-        }
+    var suggestions: [Suggestion] {
+        Suggestion.all(for: kind)
     }
 
     var canSend: Bool {
@@ -44,6 +39,16 @@ final class AssistantViewModel {
         let text = draft
         draft = ""
         await ask(text)
+    }
+
+    func choose(_ suggestion: Suggestion) async {
+        switch suggestion.action {
+        case .ask:
+            await ask(suggestion.title)
+        case let .use(kind):
+            settings.settings.kind = kind
+            startOver()
+        }
     }
 
     func ask(_ text: String) async {
@@ -69,14 +74,14 @@ final class AssistantViewModel {
 
     private func answer(to text: String) async -> String {
         guard let assistant else {
-            return String(localized: "This assistant is not available here. Choose another one in the settings.")
+            return "This assistant is not available here. Choose another one above."
         }
         do {
             return try await assistant.respond(to: text)
         } catch let error as AssentError {
             return error.text
         } catch {
-            return String(localized: "The assistant did not answer. Try again.")
+            return "The assistant did not answer. Try again."
         }
     }
 }

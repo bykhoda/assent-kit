@@ -107,6 +107,7 @@ struct AssentGateTests {
 
     @Test("Refuses a review with nothing to read", arguments: [
         Review(title: "\u{200B}"),
+        Review(title: "Transfer", headline: "\n"),
         Review(title: "Transfer", fields: [ReviewField("", "KZ-0001")]),
         Review(title: "Transfer", fields: [ReviewField("To", "\u{202E}")]),
         Review(title: "Transfer", warnings: [""]),

@@ -9,12 +9,12 @@ struct ContactBookTests {
 
     @Test("Finds a contact by name or alias, whatever the case")
     func matching() throws {
-        let mum = try contact("Мама", "KZ111111111111111111", ["маме"])
+        let mum = try contact("Mum", "KZ111111111111111111", ["mother"])
         let book = ContactBook(contacts: [mum])
 
-        #expect(book.contact(matching: " МАМЕ ") == mum)
-        #expect(book.contact(matching: "мама") == mum)
-        #expect(book.contact(matching: "мам") == nil)
+        #expect(book.contact(matching: " MOTHER ") == mum)
+        #expect(book.contact(matching: "mum") == mum)
+        #expect(book.contact(matching: "mu") == nil)
         #expect(book.contact(with: mum.account) == mum)
     }
 

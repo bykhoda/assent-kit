@@ -6,25 +6,21 @@ struct WarningList: View {
 
     var body: some View {
         if !warnings.isEmpty {
-            list
-        }
-    }
-
-    private var list: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            ForEach(Array(warnings.enumerated()), id: \.offset) { _, warning in
-                Label {
-                    warning
-                } icon: {
-                    Image(systemName: "exclamationmark.triangle.fill")
-                        .foregroundStyle(.orange)
-                        .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 14) {
+                ForEach(Array(warnings.enumerated()), id: \.offset) { _, warning in
+                    HStack(alignment: .firstTextBaseline, spacing: 12) {
+                        Image(systemName: "exclamationmark.triangle.fill")
+                            .foregroundStyle(.orange)
+                            .accessibilityHidden(true)
+                        warning.fontWeight(.medium)
+                    }
                 }
             }
+            .font(.subheadline)
+            .padding(18)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(.orange.opacity(0.16), in: .rect(cornerRadius: 24))
         }
-        .padding(16)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.orange.opacity(0.12), in: .rect(cornerRadius: 14))
     }
 }
 #endif

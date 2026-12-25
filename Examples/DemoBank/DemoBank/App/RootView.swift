@@ -9,9 +9,7 @@ struct RootView: View {
                 HomeView(viewModel: coordinator.home)
             }
             Tab("Assistant", systemImage: "sparkles", value: AppCoordinator.Tab.assistant) {
-                if let assistant = coordinator.assistant {
-                    AssistantView(viewModel: assistant)
-                }
+                AssistantView(viewModel: coordinator.assistant)
             }
             Tab("Journal", systemImage: "list.bullet.clipboard", value: AppCoordinator.Tab.journal) {
                 JournalView(viewModel: coordinator.journal)

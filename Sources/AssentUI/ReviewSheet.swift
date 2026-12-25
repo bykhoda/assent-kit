@@ -4,7 +4,8 @@ import SwiftUI
 
 /// The review itself. Use it directly to show an approval somewhere other than a sheet.
 ///
-/// The button that approves works once the person has seen the whole review.
+/// The button that approves works once the person has seen the whole review. When there is something to warn
+/// about, refusing becomes the prominent choice.
 public struct ReviewSheet: View {
     /// A sheet that appears under a moving finger must not be approved by that same tap.
     static let armingDelay: Duration = .milliseconds(600)
@@ -15,6 +16,8 @@ public struct ReviewSheet: View {
 
     @State private var isArmed = false
     @State private var hasSeenEnd = false
+    @State private var contentHeight: CGFloat = 0
+    @State private var buttonsHeight: CGFloat = 0
 
     public init(review: Review, provenance: Provenance, onDecision: @escaping (Decision) -> Void) {
         self.review = review
@@ -25,31 +28,43 @@ public struct ReviewSheet: View {
     public var body: some View {
         VStack(spacing: 0) {
             ScrollView {
-                content.onGeometryChange(for: Bool.self, of: Self.isEndVisible) { isVisible in
-                    hasSeenEnd = hasSeenEnd || isVisible
-                }
+                content
+                    .onGeometryChange(for: Bool.self, of: Self.isEndVisible) { isVisible in
+                        hasSeenEnd = hasSeenEnd || isVisible
+                    }
+                    .onGeometryChange(for: CGFloat.self, of: \.size.height) { contentHeight = $0 }
             }
-            buttons
+            .scrollBounceBehavior(.basedOnSize)
+            ReviewButtons(
+                approveLabel: review.approveLabel,
+                needsCare: needsCare,
+                hasSeenEnd: hasSeenEnd,
+                isArmed: isArmed,
+                onDecision: onDecision
+            )
+            .onGeometryChange(for: CGFloat.self, of: \.size.height) { buttonsHeight = $0 }
         }
-        .presentationDetents([.medium, .large])
+        .reviewPresentation(height: contentHeight + buttonsHeight, needsCare: needsCare)
         .task {
             try? await Task.sleep(for: Self.armingDelay)
             isArmed = !Task.isCancelled
         }
     }
 
+    private var needsCare: Bool {
+        !warnings.isEmpty
+    }
+
     private var content: some View {
-        VStack(alignment: .leading, spacing: 20) {
-            Text(verbatim: review.title.value)
-                .font(.title2.bold())
-                .accessibilityAddTraits(.isHeader)
+        VStack(spacing: 12) {
+            ReviewHeader(title: review.title, headline: review.headline, needsCare: needsCare)
+                .padding(.bottom, 12)
             WarningList(warnings: warnings)
-            if !review.fields.isEmpty {
-                FieldList(fields: review.fields)
-            }
+            FieldList(fields: review.fields)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(24)
+        .padding(.horizontal, 16)
+        .padding(.top, 36)
+        .padding(.bottom, 16)
     }
 
     private var warnings: [Text] {
@@ -57,42 +72,6 @@ public struct ReviewSheet: View {
             ? [Text("Suggested by AI after it read text written by other people", bundle: .module)]
             : []
         return injected + review.warnings.map { Text(verbatim: $0.value) }
-    }
-
-    private var buttons: some View {
-        VStack(spacing: 12) {
-            if !hasSeenEnd {
-                Label {
-                    Text("Scroll to the end to approve", bundle: .module)
-                } icon: {
-                    Image(systemName: "arrow.down")
-                }
-                .font(.footnote)
-                .foregroundStyle(.secondary)
-            }
-            Button {
-                onDecision(.approve)
-            } label: {
-                approveLabel.frame(maxWidth: .infinity)
-            }
-            .buttonStyle(.borderedProminent)
-            .disabled(!isArmed || !hasSeenEnd)
-            .accessibilityIdentifier("assent.approve")
-            Button {
-                onDecision(.decline)
-            } label: {
-                Text("Don’t allow", bundle: .module).frame(maxWidth: .infinity)
-            }
-            .buttonStyle(.bordered)
-            .accessibilityIdentifier("assent.decline")
-        }
-        .controlSize(.large)
-        .padding(.horizontal, 24)
-        .padding(.vertical, 16)
-    }
-
-    private var approveLabel: Text {
-        review.approveLabel.map { Text(verbatim: $0.value) } ?? Text("Approve", bundle: .module)
     }
 
     nonisolated private static func isEndVisible(_ content: GeometryProxy) -> Bool {

@@ -8,8 +8,20 @@ struct Money: Hashable, Codable, Sendable {
     }
 
     var text: String {
-        amount.formatted(.currency(code: "KZT").presentation(.narrow).precision(.fractionLength(0...2)))
+        amount.formatted(Self.format.precision(.fractionLength(0...2)))
     }
+
+    /// With a sign in front of incoming money, for lists of operations.
+    var changeText: String {
+        amount.formatted(Self.format.precision(.fractionLength(0...2)).sign(strategy: .always()))
+    }
+
+    /// With two decimals, each part marked by the formatter.
+    var attributedText: AttributedString {
+        amount.formatted(Self.format.precision(.fractionLength(2)).attributed)
+    }
+
+    private static let format = Decimal.FormatStyle.Currency(code: "KZT").presentation(.narrow)
 }
 
 extension Money: Comparable {

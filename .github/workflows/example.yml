@@ -9,7 +9,7 @@ on:
     inputs:
       runner:
         description: Image to run on
-        default: macos-26-intel
+        default: macos-26
 
 permissions:
   contents: read
@@ -26,7 +26,7 @@ jobs:
   example:
     name: Build and test
     if: github.event_name == 'workflow_dispatch' || !github.event.repository.private
-    runs-on: ${{ inputs.runner || 'macos-26-intel' }}
+    runs-on: ${{ inputs.runner || 'macos-26' }}
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -40,7 +40,6 @@ jobs:
         run: |
           app=$(find .build/example/Build/Products -name DemoBank.app -maxdepth 2)
           test "$(jq '.autoShortcuts | length' "$app/Metadata.appintents/extract.actionsdata")" = 2
-          test -d "$app/ru.lproj/nlu.appintents"
       - name: Start a simulator
         run: |
           udid=$(xcrun simctl list devices available --json | jq -er '

@@ -3,6 +3,6 @@ struct TransferReceipt: Hashable, Sendable {
     let balance: Money
 
     var text: String {
-        String(localized: "Sent \(plan.amount.text) to \(plan.recipientText). Balance: \(balance.text).")
+        "Sent \(plan.amount.text) to \(plan.recipientText). Balance: \(balance.text)."
     }
 }

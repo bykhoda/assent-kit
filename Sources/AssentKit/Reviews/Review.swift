@@ -29,7 +29,9 @@ public struct Review: Hashable, Sendable, Codable {
 extension Review {
     /// The whole review as sentences, for channels that speak.
     public var spokenText: String {
-        let sentences = [title.value] + [headline].compactMap { $0?.value } + fields.map { "\($0.label): \($0.value)" } + warnings.map(\.value)
+        let opening = [title, headline].compactMap { $0?.value }
+        let details = fields.map { "\($0.label): \($0.value)" }
+        let sentences = opening + details + warnings.map(\.value)
         return sentences.map { $0.last?.isPunctuation == true ? $0 : $0 + "." }.joined(separator: " ")
     }
 

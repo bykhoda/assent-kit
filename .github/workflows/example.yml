@@ -10,6 +10,10 @@ on:
       runner:
         description: Image to run on
         default: macos-26-intel
+      print-screenshots:
+        description: Print the screenshots to the log in Base64
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -61,6 +65,15 @@ jobs:
       - name: Export screenshots
         if: always()
         run: xcrun xcresulttool export attachments --path "$RUNNER_TEMP/DemoBank.xcresult" --output-path screenshots
+      - name: Print screenshots
+        if: always() && inputs.print-screenshots
+        run: |
+          jq -r '.[].attachments[] | [.exportedFileName, .suggestedHumanReadableName] | @tsv' screenshots/manifest.json |
+            while IFS=$'\t' read -r file name; do
+              case "$file" in *.png) ;; *) continue ;; esac
+              sips --resampleWidth 780 -s format jpeg -s formatOptions 80 "screenshots/$file" --out image.jpg > /dev/null
+              echo "IMAGE $name $(base64 -i image.jpg | tr -d '\n')"
+            done
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:

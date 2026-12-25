@@ -27,7 +27,7 @@ struct AssistantView: View {
                     }
                 }
             }
-            .safeAreaInset(edge: .bottom) {
+            .safeAreaBar(edge: .bottom) {
                 AssistantInput(viewModel: viewModel)
             }
             .navigationTitle("Assistant")

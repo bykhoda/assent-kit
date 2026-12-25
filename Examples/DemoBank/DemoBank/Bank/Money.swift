@@ -8,7 +8,7 @@ struct Money: Hashable, Codable, Sendable {
     }
 
     var text: String {
-        amount.formatted(.currency(code: "KZT").precision(.fractionLength(0...2)))
+        amount.formatted(.currency(code: "KZT").presentation(.narrow).precision(.fractionLength(0...2)))
     }
 }
 

@@ -32,7 +32,6 @@ struct AssistantInput: View {
             }
         }
         .padding()
-        .background(.bar)
     }
 
     private func send() {

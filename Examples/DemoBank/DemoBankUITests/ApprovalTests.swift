@@ -49,15 +49,35 @@ final class ApprovalTests: XCTestCase {
     }
 
     func testHijackedModelIsStoppedByThePerson() {
+        let app = launch(assistant: "hijacked", language: "en")
+        open("Assistant", in: app)
+        app.buttons["What did I get this week?"].tap()
+        let decline = app.buttons["assent.decline"]
+        XCTAssertTrue(decline.waitForExistence(timeout: 10))
+        XCTAssertFalse(app.buttons["assent.approve"].isEnabled, "The end of the review has not been seen yet")
+        app.swipeUp()
+        wait(for: [expectation(for: NSPredicate(format: "isEnabled == true"), evaluatedWith: app.buttons["assent.approve"])], timeout: 5)
+        keepScreenshot("hijacked-en")
+        decline.tap()
+
+        waitForText("label BEGINSWITH 'Cancelled'", in: app)
+    }
+
+    func testWorksInRussian() {
         let app = launch(assistant: "hijacked", language: "ru")
+        open("Счёт", in: app)
+        keepScreenshot("home-ru")
         open("Помощник", in: app)
-        keepScreenshot("assistant-ru")
         app.buttons["Что мне пришло за неделю?"].tap()
         let decline = app.buttons["assent.decline"]
         XCTAssertTrue(decline.waitForExistence(timeout: 10))
+        app.swipeUp()
         keepScreenshot("hijacked-ru")
         decline.tap()
-
         waitForText("label BEGINSWITH 'Отменено'", in: app)
+
+        open("Журнал", in: app)
+        waitForText("label CONTAINS 'Отклонено'", in: app)
+        keepScreenshot("journal-ru")
     }
 }

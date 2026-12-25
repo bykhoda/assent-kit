@@ -89,7 +89,6 @@ public struct ReviewSheet: View {
         .controlSize(.large)
         .padding(.horizontal, 24)
         .padding(.vertical, 16)
-        .background(.bar)
     }
 
     private var approveLabel: Text {

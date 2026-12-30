@@ -4,7 +4,7 @@ An invented bank that shows [AssentKit](../../README.md) in an app. The people, 
 
 ## Run
 
-Open `DemoBank.xcodeproj` in Xcode 26 or later and run it in a simulator or on a device with iOS 26. On a device, choose your team under Signing & Capabilities.
+Open `DemoBank.xcodeproj` in Xcode 26 or later and run it in a simulator or on a device with iOS 26. For a device, copy `Configuration/Local.xcconfig.example` to `Local.xcconfig` and put your team ID in it.
 
 ## Try
 

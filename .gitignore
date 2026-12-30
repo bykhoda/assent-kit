@@ -8,3 +8,4 @@ DerivedData/
 *.xcodeproj
 !Examples/*/*.xcodeproj
 Package.resolved
+Examples/*/Configuration/Local.xcconfig

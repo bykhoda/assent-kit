@@ -9,3 +9,4 @@ DerivedData/
 !Examples/*/*.xcodeproj
 Package.resolved
 Examples/*/Configuration/Local.xcconfig
+Examples/*/*.xcodeproj/project.xcworkspace/

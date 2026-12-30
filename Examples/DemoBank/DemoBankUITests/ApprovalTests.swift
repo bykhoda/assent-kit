@@ -2,9 +2,13 @@ import XCTest
 
 @MainActor
 final class ApprovalTests: XCTestCase {
-    private func launch(assistant: String) -> XCUIApplication {
+    /// An assistant given here cannot be changed in the settings, because arguments win over saved values.
+    private func launch(assistant: String? = nil) -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = ["-assistant.kind", assistant, "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        if let assistant {
+            app.launchArguments += ["-assistant.kind", assistant]
+        }
         app.launch()
         return app
     }
@@ -71,6 +75,23 @@ final class ApprovalTests: XCTestCase {
         app.staticTexts["What should I do?"].tap()
 
         waitForFocus(false, of: message)
+    }
+
+    func testEveryAssistantCanBeChosen() {
+        let app = launch()
+        open("Assistant", in: app)
+        for (kind, title) in [
+            ("server", "My server"), ("hijacked", "Hijacked model"), ("apple", "Apple Intelligence"), ("phrases", "Without a model"),
+        ] {
+            let current = app.buttons["assistant.kind"]
+            XCTAssertTrue(current.waitForExistence(timeout: 30))
+            current.tap()
+            let row = app.descendants(matching: .any)["kind.\(kind)"].firstMatch
+            XCTAssertTrue(row.waitForExistence(timeout: 30), kind)
+            row.tap()
+            app.navigationBars.buttons["Done"].tap()
+            wait(for: [expectation(for: NSPredicate(format: "label CONTAINS %@", title), evaluatedWith: current)], timeout: 30)
+        }
     }
 
     func testHijackedModelIsStoppedByThePerson() {

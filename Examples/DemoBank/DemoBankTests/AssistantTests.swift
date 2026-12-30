@@ -67,6 +67,13 @@ struct AssistantTests {
         #expect(ActionCatalog.bank(BankFixture().bank).tools.map(\.name) == ["transfer_money", "block_card", "list_operations"])
     }
 
+    @Test("An assistant that cannot work says why")
+    func unavailable() async {
+        await #expect(throws: UnavailableAssistant.Failure(errorDescription: "Turned off")) {
+            try await UnavailableAssistant(reason: "Turned off").respond(to: "Hi")
+        }
+    }
+
     @Test("Needs an address to talk to a server")
     func factory() {
         let fixture = BankFixture()

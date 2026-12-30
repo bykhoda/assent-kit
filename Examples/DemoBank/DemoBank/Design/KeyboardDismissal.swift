@@ -1,6 +1,8 @@
 import SwiftUI
 
-/// Puts the keyboard away on a tap outside the field or on a scroll. Buttons under the finger still work.
+/// Puts the keyboard away on a tap outside the field or on a scroll.
+///
+/// Buttons under the finger still work, rows of a `List` or a `Form` do not: use `scrollDismissesKeyboard` there.
 struct KeyboardDismissal: ViewModifier {
     let isEditing: FocusState<Bool>.Binding
 

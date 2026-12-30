@@ -49,6 +49,10 @@ struct AppleAssistantError: LocalizedError {
     #endif
 
     private static let guardrail = "Apple’s safety filter stopped this request. Say it another way, for example “Send 5000 to Mum”."
-    private static let language = "Apple’s model does not support this language. Write in English or choose another assistant above."
+    private static var language: String {
+        "Apple’s model took this for a language it does not support. Write a full sentence in English, "
+            + "or choose another assistant above. The language of the app is \(Locale.current.identifier)."
+    }
+
     private static let length = "The conversation is too long for Apple’s model. Choose the assistant again to start over."
 }

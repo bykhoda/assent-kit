@@ -77,7 +77,7 @@ final class AssistantViewModel {
 
     private func answer(to text: String) async -> String {
         guard let assistant else {
-            return "This assistant is not available here. Choose another one above."
+            return "The address of the server is not complete. Check it in the settings above."
         }
         do {
             return try await assistant.respond(to: text)

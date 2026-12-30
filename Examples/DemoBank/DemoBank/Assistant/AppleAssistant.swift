@@ -1,6 +1,5 @@
 import AssentFoundationModels
 import AssentKit
-import Foundation
 import FoundationModels
 import OSLog
 
@@ -16,7 +15,7 @@ struct AppleAssistant: Assistant {
                 AssentTool(TransferAction(bank: bank), description: ToolDescriptions.transfer, context: context, report: \.text),
                 AssentTool(BlockCardAction(bank: bank), description: ToolDescriptions.blockCard, context: context) { $0 },
             ],
-            instructions: "The person's locale is \(Locale.current.identifier).\n" + AssistantInstructions.text
+            instructions: AssistantInstructions.englishText
         )
     }
 

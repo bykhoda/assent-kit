@@ -9,7 +9,7 @@ on:
     inputs:
       runner:
         description: Image to run on
-        default: macos-26-intel
+        default: xcode-27
       print-screenshots:
         description: Print the screenshots to the log in Base64
         type: boolean
@@ -30,7 +30,7 @@ jobs:
   example:
     name: Build and test
     if: github.event_name == 'workflow_dispatch' || !github.event.repository.private
-    runs-on: ${{ inputs.runner || 'macos-26-intel' }}
+    runs-on: ${{ inputs.runner || 'xcode-27' }}
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

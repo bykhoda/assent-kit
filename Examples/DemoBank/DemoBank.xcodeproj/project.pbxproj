@@ -6,7 +6,6 @@
 	objectVersion = 77;
 	objects = {
 
-
 /* Begin PBXBuildFile section */
 		A500000000000000000000C8 /* AssentKit in Frameworks */ = {isa = PBXBuildFile; productRef = A50000000000000000000064 /* AssentKit */; };
 		A500000000000000000000C9 /* AssentUI in Frameworks */ = {isa = PBXBuildFile; productRef = A50000000000000000000065 /* AssentUI */; };
@@ -353,6 +352,13 @@
 			};
 			name = Debug;
 		};
+		A50000000000000000000131 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = A50000000000000000000010 /* Base.xcconfig */;
+			buildSettings = {
+			};
+			name = Release;
+		};
 		A50000000000000000000134 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -366,25 +372,6 @@
 			};
 			name = Debug;
 		};
-		A50000000000000000000138 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_STYLE = Automatic;
-				GENERATE_INFOPLIST_FILE = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = io.github.bykhoda.DemoBankUITests;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = DemoBank;
-			};
-			name = Debug;
-		};
-		A50000000000000000000131 /* Release */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = A50000000000000000000010 /* Base.xcconfig */;
-			buildSettings = {
-			};
-			name = Release;
-		};
 		A50000000000000000000135 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -397,6 +384,18 @@
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/DemoBank.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/DemoBank";
 			};
 			name = Release;
+		};
+		A50000000000000000000138 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.bykhoda.DemoBankUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = DemoBank;
+			};
+			name = Debug;
 		};
 		A50000000000000000000139 /* Release */ = {
 			isa = XCBuildConfiguration;

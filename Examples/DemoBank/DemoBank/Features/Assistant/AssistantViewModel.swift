@@ -1,9 +1,12 @@
 import AssentKit
+import Foundation
 import Observation
 
 @MainActor
 @Observable
 final class AssistantViewModel {
+    private static let noAnswer = "The assistant did not answer. Try again."
+
     var draft = ""
 
     private(set) var bubbles: [ChatBubble] = []
@@ -80,8 +83,10 @@ final class AssistantViewModel {
             return try await assistant.respond(to: text)
         } catch let error as AssentError {
             return error.text
+        } catch let error as LocalizedError {
+            return error.errorDescription ?? Self.noAnswer
         } catch {
-            return "The assistant did not answer. Try again."
+            return Self.noAnswer
         }
     }
 }

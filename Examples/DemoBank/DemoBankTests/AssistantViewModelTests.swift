@@ -1,5 +1,6 @@
 import AssentKit
 @testable import DemoBank
+import Foundation
 import Testing
 
 @MainActor
@@ -43,6 +44,18 @@ struct AssistantViewModelTests {
         await viewModel.ask("hi")
 
         #expect(viewModel.bubbles.count == 2)
+    }
+
+    @Test("Passes on an explanation written for people")
+    func explainedFailure() async {
+        struct Failure: LocalizedError {
+            let errorDescription: String? = "Write in English."
+        }
+        let viewModel = viewModel(AssistantStub { _ in throw Failure() })
+
+        await viewModel.ask("привет")
+
+        #expect(viewModel.bubbles.last?.text == "Write in English.")
     }
 
     @Test("Says so when the assistant is not available")

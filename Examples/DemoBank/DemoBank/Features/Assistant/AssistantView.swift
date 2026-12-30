@@ -3,6 +3,8 @@ import SwiftUI
 struct AssistantView: View {
     let viewModel: AssistantViewModel
 
+    @FocusState private var isEditing: Bool
+
     var body: some View {
         ScrollView {
             if viewModel.bubbles.isEmpty {
@@ -12,7 +14,7 @@ struct AssistantView: View {
             }
         }
         .defaultScrollAnchor(.bottom, for: .sizeChanges)
-        .scrollDismissesKeyboard(.interactively)
+        .dismissesKeyboard($isEditing)
         .safeAreaBar(edge: .top) {
             Button(action: viewModel.openSettings) {
                 HStack(spacing: 6) {
@@ -27,7 +29,7 @@ struct AssistantView: View {
             .padding(.top, 8)
         }
         .safeAreaBar(edge: .bottom) {
-            AssistantInput(viewModel: viewModel)
+            AssistantInput(viewModel: viewModel, isEditing: $isEditing)
         }
         .screen()
     }

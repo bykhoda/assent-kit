@@ -3,10 +3,13 @@ import SwiftUI
 struct AssistantInput: View {
     @Bindable var viewModel: AssistantViewModel
 
+    let isEditing: FocusState<Bool>.Binding
+
     var body: some View {
         HStack(alignment: .bottom, spacing: 8) {
             TextField("Message", text: $viewModel.draft, axis: .vertical)
                 .lineLimit(1...4)
+                .focused(isEditing)
                 .padding(.vertical, 9)
                 .onSubmit(send)
                 .accessibilityIdentifier("assistant.message")
@@ -33,6 +36,7 @@ struct AssistantInput: View {
     }
 
     private func send() {
+        isEditing.wrappedValue = false
         Task { await viewModel.send() }
     }
 }

@@ -3,6 +3,8 @@ import SwiftUI
 struct SettingsView: View {
     @Bindable var viewModel: SettingsViewModel
 
+    @FocusState private var isEditing: Bool
+
     var body: some View {
         NavigationStack {
             Form {
@@ -30,12 +32,16 @@ struct SettingsView: View {
                     Section("Server") {
                         TextField("Address", text: $viewModel.settings.serverAddress)
                             .keyboardType(.URL)
+                            .focused($isEditing)
                         TextField("Model", text: $viewModel.settings.serverModel)
+                            .focused($isEditing)
                     }
+                    .submitLabel(.done)
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
                 }
             }
+            .dismissesKeyboard($isEditing)
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

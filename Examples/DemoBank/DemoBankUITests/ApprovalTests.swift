@@ -25,6 +25,11 @@ final class ApprovalTests: XCTestCase {
         wait(for: [expectation(for: NSPredicate(format: "isEnabled == true"), evaluatedWith: button)], timeout: 30)
     }
 
+    private func waitForFocus(_ isFocused: Bool, of field: XCUIElement) {
+        let predicate = NSPredicate(format: "hasKeyboardFocus == %@", NSNumber(value: isFocused))
+        wait(for: [expectation(for: predicate, evaluatedWith: field)], timeout: 30)
+    }
+
     /// Waits for animations: a picture taken in the middle of one shows a state nobody sees.
     private func keepScreenshot(_ name: String) {
         Thread.sleep(forTimeInterval: 1.5)
@@ -53,6 +58,19 @@ final class ApprovalTests: XCTestCase {
         open("Journal", in: app)
         waitForText("label CONTAINS 'Done'", in: app)
         keepScreenshot("journal")
+    }
+
+    func testTapOutsideTheFieldPutsTheKeyboardAway() {
+        let app = launch(assistant: "phrases")
+        open("Assistant", in: app)
+        let message = app.descendants(matching: .any)["assistant.message"].firstMatch
+        XCTAssertTrue(message.waitForExistence(timeout: 30))
+        message.tap()
+        waitForFocus(true, of: message)
+
+        app.staticTexts["What should I do?"].tap()
+
+        waitForFocus(false, of: message)
     }
 
     func testHijackedModelIsStoppedByThePerson() {
